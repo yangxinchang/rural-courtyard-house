@@ -148,9 +148,9 @@ def engineering_layout(rooms, fixtures, courtyard_canopy):
             if item["kind"] not in equipment:
                 continue
             x1, y1, x2, y2 = item["bounds"]
-            kitchen_points={'hob':(11.12,2.72,2.35),'oven':(7.96,3.5,1.15),'coffee':(7.96,1.75,1.45),
-                            'fridge':(11.12,5.62,.95),'dishwasher':(11.12,3.86,.85),'microwave':(8.65,6.32,1.65),
-                            'griddle':(8.60,.86,1.50),'ricecooker':(10.70,.86,1.50)}
+            kitchen_points={'hob':(11.12,2.38,2.35),'oven':(7.96,3.5,1.15),'coffee':(7.96,1.75,1.45),
+                            'fridge':(11.12,5.62,.95),'dishwasher':(11.12,3.86,.85),'microwave':(8.95,6.32,1.65),
+                            'ricecooker':(9.88,6.32,1.50),'griddle':(10.42,6.32,1.50)}
             if item['kind']=='hob' and item.get('name','').startswith('猛火灶 2'):continue
             point=kitchen_points[item['kind']] if floor=='front' else (4.04,23.25,base+1.15)
             electrical_branch(floor,point,equipment[item['kind']],"equipment")
@@ -356,6 +356,35 @@ def engineering_layout(rooms, fixtures, courtyard_canopy):
     devices[-1]['note']='水池冷水支管分接，设可检修关断及防回流；不与排水相接。'
     x,y,_ = wash_tap
     route('cold','rear2','CW 亭内水池冷水支管接露台水枪接口',[(3.3,5.5,4.25),(x,5.5,4.25),(x,y,4.25),wash_tap])
+    # Future-ready rural & aging-in-place pre-wirings: EV charger, rooftop PV/heat-pump conduit,
+    # laundry dehumidifier/exhaust, elder emergency call buttons, and outdoor wash tap.
+    ev = device('electric', (10.95, -4.20, 1.30), 'site', 'EV1 前场新能源充电桩预留（7/11kW防雨箱）', 'equipment')
+    devices[-1]['circuit'] = 'DB0-EV1'
+    circuits.append(dict(id='DB0-EV1', panel='DB0', use='appliance', label='前场新能源充电桩预留',
+                         dedicated=True, rcd_mA=30, cable='预埋地坪穿线管至东车位旁，按7/11kW选线',
+                         breaker='独立漏保空开按桩体核定', earthing='独立PE接地'))
+    route('electric', 'site', 'DB0 → 前场车位充电桩预埋管路', [
+        panels['front'], (7.62, .50, 2.85), (10.95, .50, 2.85),
+        (10.95, .50, -.25), (10.95, -4.20, -.25), ev,
+    ])
+    routes[-1]['circuit'] = 'DB0-EV1'
+
+    pv = device('electric', (7.62, 16.10, 6.80), 'rear2', 'PV1 屋顶光伏/空气能 Φ50 预留竖井', 'equipment')
+    devices[-1]['circuit'] = 'DB1-PV1'
+    circuits.append(dict(id='DB1-PV1', panel='DB1', use='appliance', label='屋顶光伏/空气能预留管路',
+                         dedicated=True, rcd_mA=30, cable='预埋Φ50穿线管通南坡阁楼',
+                         breaker='按后期装机容量配置', earthing='独立接地与防雷按专项设计'))
+    route('electric', 'rear2', 'DB1 → 阁楼屋顶光伏/空气能预留竖井', [panels['rear1'], (7.62, 16.10, 6.80), pv])
+    routes[-1]['circuit'] = 'DB1-PV1'
+
+    electrical_branch('rear1', (.82, 8.65, 1.35), 'EX-W 西连廊洗衣区湿度感应排风/除湿插座', 'socket')
+    electrical_branch('rear1', (11.12, 19.25, .95), 'SOS-1 老人床头紧急呼叫按钮预留', 'switch')
+    electrical_branch('rear1', (14.06, 22.85, .72), 'SOS-2 老人套卫坐便旁紧急呼叫预留', 'switch')
+    electrical_branch('rear2', (10.25, 10.50, 4.10), 'SHADE 中庭室外遮阳与低位防蚊拔风百叶电源', 'equipment')
+
+    wash_ext = device('cold', (10.92, -2.20, .65), 'site', 'CW-EXT 杂物屋西侧防冻洗车/农具冲洗水龙头', 'tap')
+    route('cold', 'site', 'CW 室外洗车与农具防冻冲洗支管', [inlet, (10.92, .22, .45), (10.92, -2.20, .45), wash_ext])
+
     overflow = courtyard_canopy['overflow_path']
     device('rain',overflow[0],'rear2','RW 玻璃顶独立溢流口（标高待核）','rain_drain')
     device('rain',overflow[-1],'site','RW 中庭独立溢流末端（接水位置待核）','outlet')

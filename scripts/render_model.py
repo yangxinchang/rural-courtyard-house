@@ -184,7 +184,7 @@ def build_walls(group, floor):
                 before_opening=set(bpy.data.objects)
                 serial[op['kind']]+=1
                 opening_id=f'{group}-w{wall_index}-o{opening_index}'
-                label='后楼首层 · 朝院横拉玻璃门' if op.get('operation')=='sliding' else '临街大门（双扇）' if op.get('style')=='grand' else f"{group_label} · {'窗' if op['kind']=='window' else '门'}{serial[op['kind']]:02}"
+                label=op.get('label') or ('后楼首层 · 朝院横拉玻璃门' if op.get('operation')=='sliding' else '临街大门（双扇）' if op.get('style')=='grand' else f"{group_label} · {'窗' if op['kind']=='window' else '门'}{serial[op['kind']]:02}")
                 z0 = floor+op["sill"]
                 width, height = op["width"], op["height"]
                 frame = .065
@@ -192,7 +192,28 @@ def build_walls(group, floor):
                 for pos in (start+frame/2, end-frame/2):
                     block(pos-frame/2, pos+frame/2, op["sill"], height, frame_mat, "Opening jamb")
                 block(start, end, op["sill"]+height-frame, frame, frame_mat, "Opening header")
-                if op['kind']=='window' or op.get('operation')=='sliding':
+                if op.get('operation')=='single_slide':
+                    sash_mat=DOORMETAL
+                    block(start,end,op['sill']+height-.025,.040,sash_mat,'Sliding door upper track')
+                    pivot=bpy.data.objects.new('Single sliding glazed door',None)
+                    COLS[CURRENT].objects.link(pivot)
+                    pivot.location=(ax+start if horizontal else ax,ay if horizontal else ay+start,z0+.015)
+                    pivot.rotation_euler.z=0 if horizontal else math.pi/2
+                    travel=width*.86
+                    pivot['openingId']=opening_id;pivot['openingLabel']=label;pivot['openingKind']='door'
+                    pivot['floorGroup']=CURRENT;pivot['motion']='slide';pivot['travel']=travel;pivot['defaultOpen']=True
+                    parts=set(bpy.data.objects)
+                    sash_h=height-.06
+                    depth=-.055 if op.get('swing',1)>0 else .055
+                    cube('Glazing',(width/2,depth,sash_h/2),(width-.08,.02,sash_h-.08),GLASS)
+                    for x in (.02,width-.02):
+                        cube('Window sash stile',(x,depth,sash_h/2),(.04,.045,sash_h),sash_mat)
+                    for z in (.02,sash_h-.02,sash_h*.46):
+                        cube('Window sash rail',(width/2,depth,z),(width,.045,.04),sash_mat)
+                    for part in set(bpy.data.objects)-parts:part.parent=pivot
+                    if horizontal:pivot.location.x+=travel
+                    else:pivot.location.y+=travel
+                elif op['kind']=='window' or op.get('operation')=='sliding':
                     sliding_door=op['kind']=='door'
                     sash_mat=DOORMETAL if sliding_door else frame_mat
                     block(start,end,op['sill'],.018 if sliding_door else frame,sash_mat,'Sliding door lower track' if sliding_door else 'Window sill')
@@ -338,6 +359,12 @@ for dy in (-.62,.62):
     rod('Storage canopy stay',(x1-.02,y1+1.50+dy,3.05),(x1-.74,y1+1.50+dy,2.64),.014,CANOPY_FRAME)
 cube('Storage porch sconce',(x1-.04,y1+2.42,2.10),(.07,.10,.22),CANOPY_FRAME,.008)
 cube('Storage porch sconce glow',(x1-.075,y1+2.42,2.10),(.02,.06,.16),LED,.004)
+# Pre-wired EV charger weatherproof box beside east parking bay & outdoor frost-proof wash tap.
+cube('EV charger weatherproof box',(x1-.09,-4.20,1.30),(.16,.28,.42),CANOPY_FRAME,.012)
+cube('EV charger status strip',(x1-.175,-4.20,1.38),(.012,.14,.025),LED,.003)
+rod('Outdoor wash tap riser',(x1-.06,-2.20,.15),(x1-.06,-2.20,.68),.016,CANOPY_FRAME)
+rod('Outdoor wash tap spout',(x1-.06,-2.20,.65),(x1-.22,-2.20,.65),.014,CANOPY_FRAME)
+cube('Outdoor wash silt drain',(x1-.30,-2.20,.025),(.36,.44,.03),STONE,.005)
 for z in (.55,1.1,1.65,2.2):
     cube('Storage north shelf',((x1+x2)/2,y2-.42,z),(3.1,.50,.05),WOOD,.008)
     cube('Storage east shelf',(x2-.52,(y1+y2)/2,z),(.50,y2-y1-1.10,.05),WOOD,.008)
@@ -592,6 +619,15 @@ for group,items in furnishings().items():
                     cube('Entry shoe tray rim',(x,tray_y,floor+.115),(.012,tray_width,.026),CANOPY_FRAME,.003)
                 for y in (tray_y-tray_width/2+.006, tray_y+tray_width/2-.006):
                     cube('Entry shoe tray rim',(tray_x,y,floor+.115),(tray_depth-.024,.012,.026),CANOPY_FRAME,.003)
+        elif kind=="console" and "餐车" in obj.get("name",""):
+            # Mobile insulated serving cart for smooth kitchen-to-dining-hall transit.
+            for z_tier in (.20, .74):
+                cube('Serving cart tray',(cx,cy,floor+z_tier),(width-.04,depth-.04,.032),PALEWOOD,.006)
+            for xx in (x1+.03,x2-.03):
+                for yy in (y1+.03,y2-.03):
+                    rod('Serving cart upright',(xx,yy,floor+.06),(xx,yy,floor+.82),.012,METAL,10)
+                    rod('Serving cart caster',(xx,yy,floor+.01),(xx,yy,floor+.06),.022,CANOPY_FRAME,10)
+            rod('Serving cart push handle',(x1+.03,y1+.03,floor+.82),(x2-.03,y1+.03,floor+.82),.012,PALEWOOD,10)
         elif kind in ("cabinet","wardrobe","console","nightstand","bench","fridge","washer"):
             height=obj["height"]
             mat=WATER if kind in ("fridge","washer") else PALEWOOD
@@ -736,9 +772,9 @@ for group,items in furnishings().items():
             rod('Gas burner ring',(cx,cy,floor+.95),(cx,cy,floor+.985),.14,METAL,32)
             for dy in (-.13,.13):cube('Gas pan support',(cx,cy+dy,floor+1.00),(.36,.025,.045),STONE)
             if obj['name'].startswith('猛火灶 1'):
-                cube('Shared extractor hood for two hobs',(cx,1.88,floor+1.9),(.64,1.56,.16),METAL,.03)
-                cube('Kitchen splashback',(11.145,1.88,floor+1.40),(.025,1.64,.85),COUNTER)
-                rod('Shared hood branch',(cx,1.88,floor+1.98),(cx,1.60,floor+1.98),.09,METAL,24)
+                cube('Shared extractor hood for two hobs',(cx,1.59,floor+1.9),(.64,1.46,.16),METAL,.03)
+                cube('Kitchen splashback',(11.145,1.59,floor+1.40),(.025,1.54,.85),COUNTER)
+                rod('Shared hood branch',(cx,1.59,floor+1.98),(cx,1.60,floor+1.98),.09,METAL,24)
         elif kind=="sink":
             cube("Sink rim",(cx,cy,floor+.94),(width,depth,.03),METAL,.01)
             cube("Sink bowl",(cx,cy,floor+.96),(width-.09,depth-.09,.035),STONE,.03)
@@ -760,30 +796,62 @@ for group,items in furnishings().items():
             cube("WC pan",(cx,cy,floor+.27),(width-.1,depth-.06,.4),WATER,.13)
             cube("WC seat",(cx+sign*.05,cy,floor+.49),(width-.21,depth-.12,.055),WATER,.1)
         elif kind=="vanity":
-            side=x1-.02 if obj["rotation"]==0 else x2+.02
-            front_face=x2+.007 if obj["rotation"]==0 else x1-.007
-            pull_x=front_face+(.012 if obj["rotation"]==0 else -.012)
-            if obj.get('open_shelf'):
-                cube('Vanity floating basin cabinet',(cx,cy,floor+.605),(width,depth,.41),PALEWOOD,.018)
-                cube('Vanity drawer seam',(front_face,cy,floor+.605),(.008,depth-.05,.009),DARKWOOD)
-                for hz in (.51,.71):cube('Vanity pull',(pull_x,cy,floor+hz),(.014,.12,.014),METAL,.004)
-                cube('Vanity open lower shelf',(cx,cy,floor+.22),(width,depth,.045),PALEWOOD,.009)
-                support_x=x2-.04 if obj['rotation']==180 else x1+.04
-                cube('Vanity shelf back support',(support_x,cy,floor+.365),(.038,depth-.03,.26),PALEWOOD,.006)
+            rot=obj.get("rotation",0)
+            if rot in (90,270):
+                # Horizontal vanity along south wall (rot=90, faces north) or north wall (rot=270, faces south).
+                sign=1 if rot==90 else -1
+                back_y=y1-.02 if rot==90 else y2+.02
+                front_y=y2+.007 if rot==90 else y1-.007
+                pull_y=front_y+sign*.012
+                if obj.get('open_shelf'):
+                    cube('Vanity floating basin cabinet',(cx,cy,floor+.605),(width,depth,.41),PALEWOOD,.018)
+                    cube('Vanity drawer seam',(cx,front_y,floor+.605),(width-.06,.008,.009),DARKWOOD)
+                    for dx in (-width*.24,width*.24):
+                        cube('Vanity pull',(cx+dx,pull_y,floor+.71),(.12,.014,.014),METAL,.004)
+                        cube('Vanity pull',(cx+dx,pull_y,floor+.51),(.12,.014,.014),METAL,.004)
+                    cube('Vanity open lower shelf',(cx,cy,floor+.22),(width,depth,.045),PALEWOOD,.009)
+                    sup_y=y1+.04 if rot==90 else y2-.04
+                    cube('Vanity shelf back support',(cx,sup_y,floor+.365),(width-.04,.038,.26),PALEWOOD,.006)
+                else:
+                    cube("Vanity cabinet",(cx,cy,floor+.45),(width,depth,.72),PALEWOOD,.02)
+                    cube('Vanity drawer seam',(cx,front_y,floor+.52),(width-.06,.008,.009),DARKWOOD)
+                    for dx in (-width*.24,width*.24):
+                        cube('Vanity pull',(cx+dx,pull_y,floor+.66),(.12,.014,.014),METAL,.004)
+                        cube('Vanity pull',(cx+dx,pull_y,floor+.34),(.12,.014,.014),METAL,.004)
+                cube("Vanity basin rim",(cx,cy,floor+.84),(width+.025,depth+.025,.09),WATER,.025)
+                cube("Basin inset",(cx,cy,floor+.89),(min(.60,width-.22),depth-.14,.025),GLASS,.04)
+                cab_y=back_y+sign*.065
+                mir_y=cab_y+sign*.068
+                cube("Bathroom mirror cabinet",(cx,cab_y,floor+1.52),(width,.13,.68),PALEWOOD,.012)
+                cube("Bathroom mirror",(cx,mir_y,floor+1.52),(width-.02,.012,.66),MIRROR,.006)
+                for dx in (-width*.17,width*.17):
+                    cube("Bathroom mirror seam",(cx+dx,mir_y+sign*.006,floor+1.52),(.008,.006,.64),DARKWOOD)
+                cube("Bathroom mirror under-light",(cx,cab_y,floor+1.175),(width-.10,.05,.014),LED,.003)
+                rod("Basin tap",(cx,back_y+sign*.05,floor+.87),(cx,back_y+sign*.05,floor+1.03),.012,METAL)
             else:
-                cube("Vanity cabinet",(cx,cy,floor+.45),(width,depth,.72),PALEWOOD,.02)
-                cube('Vanity drawer seam',(front_face,cy,floor+.52),(.008,depth-.05,.009),DARKWOOD)
-                for hz in (.34,.66):cube('Vanity pull',(pull_x,cy,floor+hz),(.014,.12,.014),METAL,.004)
-            cube("Vanity basin rim",(cx,cy,floor+.84),(width+.025,depth+.025,.09),WATER,.025)
-            cube("Basin inset",(cx,cy,floor+.89),(width-.13,depth-.15,.025),GLASS,.04)
-            # Upgrade flat mirror to shallow oak storage mirror cabinet with under-light.
-            cab_x=side+(.065 if obj["rotation"]==0 else -.065)
-            mir_x=cab_x+(.068 if obj["rotation"]==0 else -.068)
-            cube("Bathroom mirror cabinet",(cab_x,cy,floor+1.52),(.13,depth,.68),PALEWOOD,.012)
-            cube("Bathroom mirror",(mir_x,cy,floor+1.52),(.012,depth-.02,.66),MIRROR,.006)
-            cube("Bathroom mirror seam",(mir_x+(.006 if obj["rotation"]==0 else -.006),cy,floor+1.52),(.006,.008,.64),DARKWOOD)
-            cube("Bathroom mirror under-light",(cab_x,cy,floor+1.175),(.05,depth-.08,.014),LED,.003)
-            rod("Basin tap",(side,cy,floor+.87),(side,cy,floor+1.03),.012,METAL)
+                side=x1-.02 if rot==0 else x2+.02
+                front_face=x2+.007 if rot==0 else x1-.007
+                pull_x=front_face+(.012 if rot==0 else -.012)
+                if obj.get('open_shelf'):
+                    cube('Vanity floating basin cabinet',(cx,cy,floor+.605),(width,depth,.41),PALEWOOD,.018)
+                    cube('Vanity drawer seam',(front_face,cy,floor+.605),(.008,depth-.05,.009),DARKWOOD)
+                    for hz in (.51,.71):cube('Vanity pull',(pull_x,cy,floor+hz),(.014,.12,.014),METAL,.004)
+                    cube('Vanity open lower shelf',(cx,cy,floor+.22),(width,depth,.045),PALEWOOD,.009)
+                    support_x=x2-.04 if rot==180 else x1+.04
+                    cube('Vanity shelf back support',(support_x,cy,floor+.365),(.038,depth-.03,.26),PALEWOOD,.006)
+                else:
+                    cube("Vanity cabinet",(cx,cy,floor+.45),(width,depth,.72),PALEWOOD,.02)
+                    cube('Vanity drawer seam',(front_face,cy,floor+.52),(.008,depth-.05,.009),DARKWOOD)
+                    for hz in (.34,.66):cube('Vanity pull',(pull_x,cy,floor+hz),(.014,.12,.014),METAL,.004)
+                cube("Vanity basin rim",(cx,cy,floor+.84),(width+.025,depth+.025,.09),WATER,.025)
+                cube("Basin inset",(cx,cy,floor+.89),(width-.13,depth-.15,.025),GLASS,.04)
+                cab_x=side+(.065 if rot==0 else -.065)
+                mir_x=cab_x+(.068 if rot==0 else -.068)
+                cube("Bathroom mirror cabinet",(cab_x,cy,floor+1.52),(.13,depth,.68),PALEWOOD,.012)
+                cube("Bathroom mirror",(mir_x,cy,floor+1.52),(.012,depth-.02,.66),MIRROR,.006)
+                cube("Bathroom mirror seam",(mir_x+(.006 if rot==0 else -.006),cy,floor+1.52),(.006,.008,.64),DARKWOOD)
+                cube("Bathroom mirror under-light",(cab_x,cy,floor+1.175),(.05,depth-.08,.014),LED,.003)
+                rod("Basin tap",(side,cy,floor+.87),(side,cy,floor+1.03),.012,METAL)
         if kind in ('sofa','chair','tv','armchair') and obj.get('rotation'):
             angle=math.radians(obj['rotation'])
             for part in set(bpy.data.objects)-before:
@@ -1338,10 +1406,16 @@ scene.render.engine = "CYCLES"
 scene.cycles.device='CPU'
 try:
     devices=bpy.context.preferences.addons['cycles'].preferences
-    devices.compute_device_type='OPTIX';devices.get_devices()
-    if any(device.type=='OPTIX' for device in devices.devices):
-        for device in devices.devices:device.use=device.type=='OPTIX'
-        scene.cycles.device='GPU'
+    for backend in ('OPTIX', 'CUDA', 'HIP', 'METAL'):
+        try:
+            devices.compute_device_type=backend;devices.get_devices()
+            matched=[d for d in devices.devices if d.type==backend]
+            if matched:
+                for d in devices.devices:d.use=d.type==backend
+                scene.cycles.device='GPU'
+                break
+        except (TypeError, RuntimeError):
+            continue
 except RuntimeError as error:
     print('Cycles GPU unavailable, retaining CPU:',error,flush=True)
 scene.cycles.samples = 48
@@ -1349,8 +1423,7 @@ scene.cycles.use_denoising = True
 scene.cycles.max_bounces = 6
 scene.cycles.diffuse_bounces = 3
 scene.cycles.glossy_bounces = 3
-scene.render.threads_mode = "FIXED"
-scene.render.threads = 14
+scene.render.threads_mode = "AUTO"
 scene.render.resolution_x = 2000
 scene.render.resolution_y = 1500
 scene.render.resolution_percentage = 100
@@ -1449,22 +1522,17 @@ if selected != ['no-render'] and set(selected) - cameras.keys():
     raise ValueError(f'Unknown rendering views: {selected}')
 with TemporaryDirectory(prefix='.model-', dir=ROOT/'model') as temp:
     stage=Path(temp)
+    blend=stage/'courtyard-house.blend'
+    if bpy.ops.wm.save_as_mainfile(filepath=str(blend),copy=True,relative_remap=False) != {'FINISHED'}:
+        raise RuntimeError('Blender save did not finish')
+    from export_glb import export_optimized_glb
     glb=stage/'courtyard-house.glb'
-    if bpy.ops.export_scene.gltf(filepath=str(glb),
-        export_format="GLB",use_selection=True,export_extras=True,export_cameras=False,
-        export_lights=False,export_yup=True,export_apply=True) != {'FINISHED'}:
-        raise RuntimeError('GLB export did not finish')
-    binary=glb.read_bytes()
-    if binary[:4] != b'glTF' or int.from_bytes(binary[8:12], 'little') != len(binary):
-        raise ValueError('Incomplete GLB export')
+    binary=export_optimized_glb(glb, scene=scene)
     payload=base64.b64encode(binary).decode("ascii")
     (stage/"scene-data.js").write_text("window.HOUSE_MODEL='"+payload+"';")
     (stage/"design-data.js").write_text("window.HOUSE_DESIGN="+design_json+";")
     (stage/"design.json").write_text(design_json)
     (stage/"model-report.json").write_text(json.dumps(report,indent=2))
-    blend=stage/'courtyard-house.blend'
-    if bpy.ops.wm.save_as_mainfile(filepath=str(blend),copy=True,relative_remap=False) != {'FINISHED'}:
-        raise RuntimeError('Blender save did not finish')
     for name,cam in cameras.items():
         if selected and name not in selected:continue
         for key in ("Roofs","Attic","Rear2","Terrace","StairShell2","StairRoof","EntryRoof","BridgeCanopy","CourtyardCanopy","OutbuildingRoof","Pavilion","PavilionRoof"):COLS[key].hide_render=name=="04-cutaway"

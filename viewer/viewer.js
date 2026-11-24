@@ -1,15 +1,18 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { viewState,roomEye,engineeringGroups,overviewFrame } from './state.mjs';
 import { daylightAt } from './daylight.mjs';
 
 const $=id=>document.getElementById(id);
 const container=$('viewport'),status=$('status');
-let renderer,dirty=true;
+let renderer,dirty=true,rafId=null;
+function markDirty(){dirty=true;scheduleRender();}
+function scheduleRender(){if(rafId===null)rafId=requestAnimationFrame(animate);}
 try {
-  renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  renderer=new THREE.WebGLRenderer({antialias:true});
 } catch(error) {
   status.classList.add('error');
   status.textContent='当前浏览器未能启用 WebGL 三维显示。请用支持 WebGL 的 Chrome / Edge 打开，或在浏览器设置中启用图形加速。上方仍可打开装修图纸。';
@@ -29,7 +32,8 @@ const scene=new THREE.Scene();
 scene.background=new THREE.Color('#e6ecdf');
 const camera=new THREE.PerspectiveCamera(42,1,.03,220);
 const controls=new OrbitControls(camera,renderer.domElement);
-controls.addEventListener('change',()=>{dirty=true;});
+controls.addEventListener('start',markDirty);
+controls.addEventListener('change',markDirty);
 controls.enableDamping=true;controls.dampingFactor=.09;
 controls.minDistance=.15;controls.maxDistance=100;
 controls.maxPolarAngle=Math.PI*.52;
@@ -47,13 +51,21 @@ const fill=new THREE.DirectionalLight(0xddeeff,1.5);fill.position.set(-10,12,-20
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(130,130),new THREE.MeshStandardMaterial({color:0xdce2d1,roughness:1}));
 ground.rotation.x=-Math.PI/2;ground.position.y=-.13;scene.add(ground);
 
+const CLIP_PLANES={
+  ground:[new THREE.Plane(new THREE.Vector3(0,-1,0),1.45)],
+  upper:[new THREE.Plane(new THREE.Vector3(0,-1,0),4.75)],
+  attic:[new THREE.Plane(new THREE.Vector3(0,-1,0),7.95)],
+  none:[],
+};
+const clipBandOf=floorGroup=>['Rear2','StairShell2'].includes(floorGroup)?'upper':floorGroup==='Attic'?'attic':'ground';
+
 const data=window.HOUSE_DESIGN;
 const rooms=data?.room_specs||[];
 const wardrobes=Object.values(data?.furniture||{}).flat().filter(item=>item.bedroom).map(item=>({...item,id:'wardrobe-'+item.bedroom}));
 const groupNames={front:'前房一层',rear1:'后楼首层',rear2:'后楼二层'};
 const engineeringNames={Structure:'梁柱结构',Electrical:'电气线路',Plumbing:'给排水管线',HVAC:'空调管路'};
 const titles={whole:'整屋外观',ground:'首层布局',upper:'后楼二层',attic:'半层隔热阁楼'};
-const layers={},meshes=[],labels=[],applianceLabels=[],openings=new Map();
+const layers={},meshes=[],uniqueMaterials=new Set(),labels=[],applianceLabels=[],openings=new Map();
 let mode='whole',selectedRoom=null,indoor=false,ready=false;
 let wardrobeDetail=null;
 let dryingLift=null,dryingLowered=false;
@@ -77,19 +89,21 @@ const solarSky=new THREE.Color('#dce9f5'),solarHorizon=new THREE.Color('#e7d0b3'
 let solarHour=9,solarPlaying=false,lastSolarTick=0,solarShadowState=false;
 function requestSolarShadow(){
  if($('sun-enabled').checked&&!wardrobeDetail)renderer.shadowMap.needsUpdate=true;
- dirty=true;
+ markDirty();
 }
 function updateDaylight(){
  const enabled=$('sun-enabled').checked&&!wardrobeDetail,profile=daylightAt(solarHour),changed=solarShadowState!==enabled;
  solarShadowState=enabled;renderer.shadowMap.enabled=enabled;sun.castShadow=enabled;ground.receiveShadow=enabled;
- if(changed)for(const mesh of meshes){
-  const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
-  const engineering=engineeringGroups.includes(mesh.userData.floorGroup);
-  mesh.castShadow=enabled&&!engineering&&!materials.some(mat=>mat.transparent);
-  mesh.receiveShadow=enabled&&!engineering;
-  for(const mat of materials){mat.clipShadows=true;mat.shadowSide=THREE.FrontSide;mat.needsUpdate=true;}
+ if(changed){
+  for(const mesh of meshes){
+   const materials=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+   const engineering=engineeringGroups.includes(mesh.userData.floorGroup);
+   mesh.castShadow=enabled&&!engineering&&!materials.some(mat=>mat.transparent);
+   mesh.receiveShadow=enabled&&!engineering;
+  }
+  for(const mat of uniqueMaterials){mat.clipShadows=true;mat.shadowSide=THREE.FrontSide;mat.needsUpdate=true;}
+  ground.material.needsUpdate=true;
  }
- if(changed)ground.material.needsUpdate=true;
  if(enabled){
   sun.position.copy(solarCenter).add(new THREE.Vector3(...profile.direction).multiplyScalar(solarRadius));sun.target.position.copy(solarCenter);
   sun.color.copy(solarWarm).lerp(solarWhite,profile.strength);sun.intensity=4*profile.strength;
@@ -138,7 +152,7 @@ for(const [group,name] of Object.entries(groupNames)) {
   $('room').append(optgroup);
 }
 
-function frame(position,target){dirty=true;camera.fov=indoor?68:42;camera.updateProjectionMatrix();camera.position.copy(position);controls.target.copy(target);controls.update();}
+function frame(position,target){markDirty();camera.fov=indoor?68:42;camera.updateProjectionMatrix();camera.position.copy(position);controls.target.copy(target);controls.update();}
 function overview(){
   indoor=false;controls.maxPolarAngle=Math.PI*.52;controls.maxDistance=100;camera.far=220;
   const framing=overviewFrame(mode,data?.site,data?.site_bounds),target=toWorld(...framing.target),distance=framing.distance;
@@ -146,7 +160,7 @@ function overview(){
 }
 
 function updateVisibility(){
-  dirty=true;
+  markDirty();
   ground.visible=!wardrobeDetail;
   const engineering=engineeringSelection(),view=viewState(mode,engineering);
   for(const [group,obj] of Object.entries(layers))obj.visible=view.groups.includes(group);
@@ -165,10 +179,10 @@ function updateVisibility(){
   if(layers.Attic&&mode==='whole'&&!$('roof').checked)layers.Attic.visible=false;
   if(layers.Terrace&&mode==='whole'&&!$('roof').checked)layers.Terrace.visible=false;
   const cut=$('cut').checked;
+  for(const mat of uniqueMaterials)mat.clippingPlanes=CLIP_PLANES.none;
   for(const mesh of meshes){
     if(wardrobeDetail){
       mesh.visible=$('furniture').checked&&mesh.userData.wardrobeId===wardrobeDetail;
-      for(const mat of Array.isArray(mesh.material)?mesh.material:[mesh.material])mat.clippingPlanes=[];
       continue;
     }
     if(engineeringGroups.includes(mesh.userData.floorGroup)){
@@ -178,9 +192,9 @@ function updateVisibility(){
     mesh.visible=!mesh.userData.furnishing||$('furniture').checked;
     if(mesh.userData.interiorCeiling)mesh.visible=indoor&&!cut;
     if(mesh.userData.ceilingLight&&cut)mesh.visible=false;
-    const height=['Rear2','StairShell2'].includes(mesh.userData.floorGroup)?4.75:mesh.userData.floorGroup==='Attic'?7.95:1.45;
-    for(const mat of Array.isArray(mesh.material)?mesh.material:[mesh.material]) {
-      mat.clippingPlanes=cut&&mesh.userData.sectionable?[new THREE.Plane(new THREE.Vector3(0,-1,0),height)]:[];
+    if(cut&&mesh.userData.sectionable){
+      const planes=CLIP_PLANES[clipBandOf(mesh.userData.floorGroup)];
+      for(const mat of Array.isArray(mesh.material)?mesh.material:[mesh.material])mat.clippingPlanes=planes;
     }
   }
   updateDaylight();
@@ -189,7 +203,7 @@ function updateVisibility(){
   const selectedEngineering=engineeringGroups.filter(group=>engineering[group]);
   const unavailable=selectedEngineering.filter(group=>!layers[group]);
   const messages=[];
-  if(unavailable.length)messages.push(`${unavailable.map(group=>engineeringNames[group]).join('、')}未包含在当前模型中，请使用配套 I 版模型。`);
+  if(unavailable.length)messages.push(`${unavailable.map(group=>engineeringNames[group]).join('、')}未包含在当前模型中，请使用当前 P／Q 版模型。`);
   if(mode==='attic'&&(engineering.Electrical||engineering.Plumbing))messages.push('阁楼仅显示上层承重示意，水电层暂不显示。');
   if(!messages.length)messages.push(selectedEngineering.length?'已按当前楼层筛选；管线可透过墙面查看。':'工程层默认关闭，勾选后按当前楼层显示。');
   $('engineering-status').textContent=messages.join(' ');
@@ -199,9 +213,14 @@ function updateVisibility(){
   const detailWardrobe=wardrobes.find(item=>item.id===wardrobeDetail);
   const wardrobeSize=detailWardrobe&&[detailWardrobe.bounds[3]-detailWardrobe.bounds[1],detailWardrobe.bounds[2]-detailWardrobe.bounds[0],detailWardrobe.height].map(v=>Math.round(v*1000)).join(' × ');
   $('view-name').textContent=detailWardrobe?detailWardrobe.name+' · 收纳设计':selectedRoom?`${selectedRoom.name} · ${indoor?'室内视角':'布局'}`:titles[mode];
-  $('view-name').nextElementSibling.textContent=detailWardrobe?`${wardrobeSize} mm（宽×深×高） · 挂衣杆 ${Math.round(detailWardrobe.rail_height*1000)} mm`:'精装方案 O · 衣柜／水电深化 · 米为模型单位';
+  $('view-name').nextElementSibling.textContent=detailWardrobe?`${wardrobeSize} mm（宽×深×高） · 挂衣杆 ${Math.round(detailWardrobe.rail_height*1000)} mm`:`${data?.version||'精装方案 P／Q · 浅色精装与水电深化'} · 米为模型单位`;
   if(!selectedRoom){
-    const descriptions={whole:'O版门窗支持单独及全部开关，东西院墙均封至连廊板底+3.42m；西廊下设三台洗烘设备和晾衣架，二楼亭子保留水池，洗衣机移至后楼过厅蓝框凹位，老人房床与梳妆台南北换位，两间卧室设梳妆台，厨房两个猛火灶分别标注。右前方杂物屋3.6×7.4m。沿用M版优化次卧830mm入口、独立衣柜与书桌、老人北区、主卧窗前柜体和餐叙灯。13张室内图为衣柜深化前O版；衣柜内部以当前3D为准。保留门前环境：补门前8米深空地和大门右前方3.6×7.4米一层杂物屋，均为暂定示意。主体位置不动。沿用K版：将两层东套卫移至梯间北侧，原湿区归入套房；堂屋旧北门封闭，北段圆桌兼用餐会客。前屋中西厨房取消餐位并补齐家电和独立排烟；厚重中式现代临街大门，后排一楼朝院横拉玻璃门。院墙接通，前屋屋顶西亭内电动晾衣、右侧旧架取消、中间活动；保留门厅、二层东雨廊、四房2.2／1.8米床及屋后5米。',ground:'后楼西起居、东老人房；北侧圆桌客厅，原堂屋到家务前室敞口封闭。西公卫经起居室北门到达，茶几缩窄保留通路。老人套卫外移楼梯北侧，原湿区并入私用休闲区。厨房只烹饪，洗碗机、微波炉、电饼铛和电饭煲均有位置，独立烟道沿东外墙上排。',upper:'封闭梯经侧主门、独立过道到公共过厅和家庭厅，不穿卧室。次卧套卫移至梯间北侧，原湿区归入书桌区。前屋露台西侧保留亭子和水池，洗衣机移到后楼过厅北墙凹位，亭内电动升降晾衣，右侧旧架取消、中部活动通行，双连廊入口保留。老人房和主卧2.2米、客房和次卧1.8米床沿用；施工及采光通风待核验。',attic:'后楼通风隔热阁楼沿用红色琉璃瓦，不作常住卧室。东侧套卫采用独立平屋顶，随整屋屋顶开关显示。'};
+    const descriptions={
+      whole:'2026-11-20 浅色精装 P／Q 版：门窗支持单独及全部开关，东西院墙补高封至连廊板底 +3.42m；中庭设夹胶中空玻璃顶、夏季电动遮阳天幕与东侧排热天窗，台阶前缘嵌防滑条并暗藏感应灯带。厨卫墙砖通铺到顶、全屋衣柜与高柜补到顶封板、通堂与堂屋去波导线、客厅/家庭厅升级通顶电视背景配 200mm 悬空电视柜。西廊下设三台洗烘设备与晾衣区，二楼洗衣机移至后楼过厅凹位，亭内改电动升降晾衣并保留水池。右前方杂物屋 3.6×7.4m、门前空地标示 2 车位与西侧花池。',
+      ground:'后楼西起居、东老人房；堂屋圆桌南移 300mm 兼餐叙会客，配薄款备餐柜、防溅背板与轨道插座，原堂屋到家务前室敞口封闭。西公卫经起居室北门到达；老人套卫外移楼梯北侧（墙砖通铺到顶、电热毛巾架、储物镜柜与壁龛），原湿区并入私用休闲区。厨房墙砖到顶，补冰箱顶柜与北墙封闭吊柜，双猛火灶与独立烟道沿东外墙上排；避雨门厅改双格开放鞋格配接水托盘。',
+      upper:'封闭梯经侧主门、独立过道到公共过厅和家庭厅，不穿卧室。家庭厅通顶电视背景配悬空电视柜，双人书桌向东衔接共享高柜；主卧西窗改内嵌罗马帘，次卧北窗齐台短帘。次卧套卫移至梯间北侧，原湿区归入书桌区。二楼洗衣机移至后楼过厅北墙凹位；前屋露台西侧亭内电动升降晾衣、东侧增户外茶座花箱，水池旁留水枪快接口。',
+      attic:'后楼通风隔热阁楼沿用红色琉璃瓦，不作常住卧室。东侧套卫采用独立平屋顶，随整屋屋顶开关显示。',
+    };
     $('room-info').replaceChildren();const title=document.createElement('strong');title.textContent=titles[mode];
     const p=document.createElement('p');p.textContent=descriptions[mode];$('room-info').append(title,p);
   }
@@ -223,24 +242,24 @@ function roomInfo(room){
   const title=document.createElement('strong');title.textContent=`${groupNames[room.group]} · ${room.name}`;
   const size=document.createElement('p');size.textContent=room.shape_note?`${room.shape_note} · ${room.finish}`:`参考净尺寸 ${(x2-x1).toFixed(2)} × ${(y2-y1).toFixed(2)} 米 · ${room.finish}`;
   const notes={
-    'rear2-7':'二层东套卫位于梯间北侧，与首层老人套卫叠合，独立采光和排风；仅从次卧书桌区进入，原梯间北窗封闭。',
-    'front-0':'厨房取消餐桌和卡座，东侧灶台／洗涤、洗碗机、北侧小家电台，西侧咖啡与烤箱、冰箱预留；东墙独立排烟立管示意出口+6.10m，静压、散热与回路按设备深化。',
-    'front-1':'临街大门采用厚重木色双开门，深石门套、铜色拉手、线性金属细节与门灯意向；通堂内门与中央穿行保留。',
-    'front-2':'由通堂西侧内门进入，木门向客房内开；原朝院门改窗。横床床头朝西，木纹饰面、米色床品、叠级灯槽与纱帘沿参考风格，保留衣柜和床尾使用空间。',
-    'rear1-0':'西侧起居室，西侧沙发面向东侧电视；西窗下低背景，保留南窗和西窗；北门接家务前室。',
-    'rear1-1':'西公卫由东侧家务前室800mm内开门进入；堂屋原直达敞口封闭，改经西起居室北门，不穿卧室。',
-    'rear1-2':'北墙洗衣与窗下矮柜；南门接起居室，西门到公卫。堂屋北段西墙已封闭。',
-    'rear1-3':'南侧双轨横拉玻璃门朝院；北段1.20m圆桌配六把软垫椅，中心木框暖灯，兼用餐会客，南侧活动与卧室门前通路保留。',
-    'rear1-5':'东侧老人卧室，2.20m双人床移到北侧内区，床头朝东，低床头750mm；东墙南段设梳妆台、镜前灯和收纳凳；西侧床尾与北侧衣帽、套卫通路保留。保留南窗，东墙被梯间遮挡，实际采光通风待核验。',
-    'rear1-6':'西墙五列2000mm平开衣柜，北窗侧移避柜，窗下单椅与矮边柜供穿衣、休息；新增阅读灯和软帘，中部通路到东侧套卫，不占门扇。',
-    'rear1-7':'梯间北侧新老人套卫，参考净空约2.70×2.28m；只从西侧私用区进入，不与楼梯相通。淋浴、座凳、扶手、镜柜及独立排风意向。',
-    'rear1-8':'西门接后楼有顶门廊，北门通原封闭楼梯，完成面连续平接；南、东侧采光窗，东窗下换鞋凳。顶盖覆盖原露天入口，屋面雨水独立收集；防水、结构及安装需深化。',
-    'rear2-0':'主卧2.20m双人床，床头朝西，低床头750mm、背景720mm；西墙北段增梳妆台和台下凳；保留西窗、床尾及加深后的北侧通路；衣帽区五列2000mm衣柜，北窗侧向让位避免高柜遮窗。',
-    'rear2-3':'西侧沙发对东侧电视背景，沙发前净距约500mm、茶几东侧面对电视柜段约1100mm；共用高柜移至东墙北端，北墙2.25m双人学习桌及双椅向西协调，南段入户和主卧门区保持通行。',
-    'rear2-9':'东侧主门接封闭梯南端顶平台；由短过道向南至公共过厅，再到家庭厅，不穿卧室。北侧门进入1.8m双人床次卧。',
-    'rear2-8':'东北接侧门入户过道；南侧左右各900 mm小门接双连廊。西段北墙设洗烘一体机凹位，朝南操作、前方约1000mm，接二楼DB2专用回路，独立给排水与西外墙污废水立管。主卧南窗略收窄，床与主卧入口保留。',
-    'rear2-5':'原双床房改一张1.80m双人床，床头朝东；后楼加深1m，西侧床尾950mm、南侧830mm布置通路，独立入户过道保留。床北移200mm，北区新增独立衣柜、1500mm窗下书桌，北窗已加宽；实际床箱、门框和采光通风仍需核验。',
-    'rear2-6':'西侧独立五列平开衣柜2000×550mm，1500mm书桌东移至北窗下；床尾转弯带710mm，椅前留通往东套卫的路线。加阅读灯和帘片，真实采光通风待核。',
+    'rear2-7':'二层东套卫（2.70×2.28m）洁具重排：南墙设 1.20m 宽储物洗手台与镜柜，东墙坐便器居中（两侧净距 ≥450mm），北侧淋浴配壁龛与恒温花洒，墙砖绕窗通铺到顶并配电热毛巾架。',
+    'front-0':'纯厨房深度优化：内门改单扇吊轨玻璃移门避开冰箱；电饭煲/电饼铛统一移至北墙小家电台面，双猛火灶南移腾出 870mm 黄金切配备菜区；墙砖到顶、冰箱顶柜、北墙三门封闭吊柜与厨房专用空调（AC-8）齐备。',
+    'front-1':'临街厚重木色双开大门配深石门套；北口朝中庭增设 2.4m 双轨防风推拉玻璃门（冬夏防风保温）与北端浅木格栅端景屏风，地面石纹砖通铺去波导线。',
+    'front-2':'由通堂西侧内门进入，木门向客房内开；1.8m 床头朝西，留浅橡木纹地面、到顶衣柜、简平顶与床尾通行空间。',
+    'rear1-0':'西侧起居室，通顶电视背景墙与木格栅落地，配离地 200mm 悬空电视柜与底灯，保留极简双眼皮边吊；落地灯移出北门扫掠区，北门扩宽至 900mm 通干区洗手前室。',
+    'rear1-1':'西公卫由东侧干区 900mm 适老内开门进入，洗手台已外置实现干湿分离，内部坐便与淋浴更宽敞，墙砖通铺到顶并配电热毛巾架。',
+    'rear1-2':'撤销冗余洗衣机升级为干区外置洗手台（1.12m 宽）＋扫拖机器人家政收纳柜，东侧实墙预留后楼集中热源与净水接口，彻底实现公卫干湿分离。',
+    'rear1-3':'南侧双轨横拉玻璃门朝院；1.20m 六人圆桌南移 300mm 兼餐叙会客，新增堂屋空调（AC-7）；北墙浅橡木护墙配 2.2m 薄款备餐茶水柜、防溅背板、轨道插座及东侧移动保温传菜餐车。',
+    'rear1-5':'东侧老人卧室，2.20m 双人床在北侧内区，东墙（靠楼梯间）加强隔音，北窗加宽至 1.05m；空调 AC-3 移至梳妆台上方且外机改东外墙短管（~5m）；床头预留 SOS 呼叫底盒与低位起夜灯带。',
+    'rear1-6':'西墙五列 2000mm 到顶平开衣柜（顶部加封板防积灰），北窗下软椅、矮边柜与阅读灯；中部通路顺畅直达东侧套卫。',
+    'rear1-7':'梯间北侧新老人套卫（2.70×2.28m）洁具重排：南墙 1.20m 宽开放下层洗手台，东墙坐便居中（两侧净距 ≥450mm，预留扶手与 SOS 呼叫位），北侧无高差微坡淋浴配座凳与恒温花洒，墙砖到顶配电热毛巾架。',
+    'rear1-8':'西门接后楼有顶门廊，北门通封闭楼梯；东窗下改双格开放鞋格（内配可取出带翻边接水托盘），挂衣钩移至东窗北侧并加浅橡木防污背板。',
+    'rear2-0':'主卧 2.20m 双人床，西窗升级三玻两腔 Low-E 与内嵌全遮光蜂巢隔热帘，西墙北段设梳妆台；北侧衣帽区五列 2000mm 到顶衣柜，简平顶不积灰。',
+    'rear2-3':'二层家庭厅，东侧通顶电视背景墙（加隔音毡防干扰次卧）配 200mm 悬空电视柜与底灯；保留极简双眼皮边吊；北墙双人书桌衔接共享到顶高柜并配悬浮书架。',
+    'rear2-9':'东侧主门接封闭梯南端顶平台；由短过道向南至公共过厅，再到家庭厅，不穿卧室。北侧门进入 1.8m 双人床次卧。',
+    'rear2-8':'东北接侧门入户过道；南侧左右各 900mm 小门接双连廊。西段北墙设洗烘一体机凹位，前方约 1000mm 操作带，接 DB2-W1 专用回路与独立排水。',
+    'rear2-5':'L 形次卧设 1.80m 双人床，床尾 950mm、南侧 830mm 通路，空调 AC-5 外机就近东外墙短管（~5m），北窗加宽至 1.05m 配齐窗台短帘。',
+    'rear2-6':'西侧独立五列 2000×550mm 到顶平开衣柜（加顶封板），1500mm 书桌置于北窗下；床尾转弯带 710mm，通往东侧套卫。',
   };
   const note=room.kind==='stair'?'墙体与顶盖围合；20级 × 165 mm，梯段1050 mm，中间平台1050 mm；南端顶平台接二层侧主门，首层入口朝南。':notes[room.id]||'';
   const detail=document.createElement('p');detail.textContent=[names.join('、'),note].filter(Boolean).join('。')||'保持通行。';
@@ -306,18 +325,18 @@ $('east-canopy').addEventListener('click',()=>{
   $('room-info').replaceChildren(title,note);
   if(innerWidth<=800)container.scrollIntoView({block:'start'});
 });
-$('terrace-design').addEventListener('click',()=>{setMode('upper');const t=toWorld(6,3.8,3.9);frame(t.clone().add(new THREE.Vector3(8,10,9)),t);$('view-name').textContent='开放娱乐晾晒露台';const p=document.createElement('p');p.textContent='西侧亭内为电动升降晾衣、水池与收纳，右侧旧晾衣架取消；洗衣机移至后楼过厅，中部活动及两侧连廊通行；排烟立管在外侧。荷载、防水与固定需深化。';$('room-info').replaceChildren(p);});
+$('terrace-design').addEventListener('click',()=>{setMode('upper');const t=toWorld(6,3.8,3.9);frame(t.clone().add(new THREE.Vector3(8,10,9)),t);$('view-name').textContent='开放娱乐晾晒露台';const p=document.createElement('p');p.textContent='西侧亭内为电动升降晾衣、水池与收纳，东侧增设户外休闲茶座与花箱；洗衣机移至后楼过厅，中部活动及两侧连廊通行；排烟立管在外侧。荷载、防水与固定需深化。';$('room-info').replaceChildren(p);});
 $('courtyard-canopy').addEventListener('click',()=>{
   setMode('upper');$('labels').checked=false;updateVisibility();
   const [x1,y1,x2,y2]=data.courtyard_canopy.bounds;
   const target=toWorld((x1+x2)/2,(y1+y2)/2,data.courtyard_canopy.west_z);
   frame(target.clone().add(new THREE.Vector3(11,9,-3).multiplyScalar(Math.max(1,1.12/camera.aspect))),target);
   $('view-name').textContent='中庭分格玻璃顶';
-  const note=document.createElement('p');note.textContent='玻璃只封二层挑空口，不可踩踏。水枪快接口在前屋露台水池柜东侧；从护栏外冲洗和检修。西侧集水槽设可提取拦污篮，主排水与独立溢流分开，溢流末端待现场核定。';
+  const note=document.createElement('p');note.textContent='夹胶中空 Low-E 玻璃只封二层挑空口，配夏季电动遮阳天幕与东侧排热天窗，不可踩踏。水枪快接口在前屋露台水池柜东侧；西侧集水槽设可提取拦污篮，主排水与独立溢流分开。';
   $('room-info').replaceChildren(note);
   if(innerWidth<=800)container.scrollIntoView({block:'start'});
 });
-$('forecourt-design').addEventListener('click',()=>{setMode('whole');const t=toWorld(7.5,-2,1);frame(t.clone().add(new THREE.Vector3(-13,13,17)),t);$('view-name').textContent='门前空地与右侧杂物屋';const p=document.createElement('p');p.textContent='门前空地暂按8米深，大门右前方一层杂物屋暂按3.6×7.4米；按最新标注移到东南侧，西门朝中部空地。中央直达入户，其余开敞。杂物屋已覆盖北段原空地，东西院墙上方缺口封闭。尺寸和地界需实测。';$('room-info').replaceChildren(p);});
+$('forecourt-design').addEventListener('click',()=>{setMode('whole');const t=toWorld(7.5,-2,1);frame(t.clone().add(new THREE.Vector3(-13,13,17)),t);$('view-name').textContent='门前空地与右侧杂物屋';const p=document.createElement('p');p.textContent='门前空地暂按 8 米深，标示 2 车位与西侧花池；大门右前方一层杂物屋暂按 3.6×7.4 米，统一压顶、勒脚与雨篷，西门朝中部空地。尺寸和地界需实测。';$('room-info').replaceChildren(p);});
 $('decoration-design').addEventListener('click',()=>{$('furniture').checked=true;selectRoom('rear2-3');});
 $('top').addEventListener('click',topView);
 $('septic').addEventListener('click',()=>{
@@ -332,7 +351,7 @@ $('reset').addEventListener('click',()=>{resetDaylight();setDrying(false);for(co
 $('screenshot').addEventListener('click',()=>{renderer.render(scene,camera);const a=document.createElement('a');a.href=renderer.domElement.toDataURL('image/png');a.download=`院居-${selectedRoom?.name||titles[mode]}.png`;a.click();});
 $('fullscreen').addEventListener('click',async()=>{try{document.fullscreenElement?await document.exitFullscreen():await container.requestFullscreen();}catch{$('render-status').textContent='浏览器未允许全屏，可最大化窗口查看。';}});
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();status.hidden=false;status.textContent='三维显示连接已中断，请刷新页面重新打开。';});
-const resize=()=>{dirty=true;const {width,height}=container.getBoundingClientRect();renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();};
+const resize=()=>{const {width,height}=container.getBoundingClientRect();if(width<=0||height<=0)return;renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();markDirty();};
 new ResizeObserver(resize).observe(container);resize();overview();
 
 function updateOpeningControls(){
@@ -399,7 +418,7 @@ function focusWardrobe(id){
   const target=toWorld((a+c)/2,(b+d)/2,z+wardrobe.height/2);
   frame(toWorld(front+sign*4.0,(b+d)/2-sign*.7,z+1.50),target);
   const title=document.createElement('strong');title.textContent=`${wardrobe.name} · ${Math.round((d-b)*1000)} × ${Math.round((c-a)*1000)} × ${Math.round(wardrobe.height*1000)} mm（宽×深×高）`;
-  const note=document.createElement('p');note.textContent=`${wardrobe.layout}。挂衣杆高 ${Math.round(wardrobe.rail_height*1000)} mm，顶层板高 2080 mm；木色柜体与细金属拉手。`;
+  const note=document.createElement('p');note.textContent=`${wardrobe.layout}。挂衣杆高 ${Math.round(wardrobe.rail_height*1000)} mm，顶层板高 2080 mm，顶部加到顶封板防积灰；木色柜体与细金属拉手。`;
   const help=document.createElement('p');help.textContent='可拖动旋转查看；“打开五扇门”演示平开，也可点击单扇柜门开关。“查看全部内部”隐藏五扇门。平开门向外约400mm，开柜与通行分时使用。';
   $('room-info').replaceChildren(title,note,help);
 }
@@ -485,13 +504,69 @@ for(const item of data.furniture.front.filter(f=>f.room===0&&kitchenKinds.has(f.
 
 function groupOf(mesh){let node=mesh;while(node){if(node.userData.floorGroup)return node.userData.floorGroup;node=node.parent;}return 'Site';}
 
+function loadFallbackScript(src){
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=src;script.onload=resolve;
+    script.onerror=()=>reject(new Error('模型文件未完整加载，请保留 model 与 viewer 文件夹在页面旁边。'));
+    document.head.append(script);
+  });
+}
+
+async function fetchGlb(loader){
+  if(window.HOUSE_MODEL){
+    status.textContent='正在解析三维模型…';
+    return loader.parseAsync(Uint8Array.from(atob(window.HOUSE_MODEL),c=>c.charCodeAt(0)).buffer,'');
+  }
+  const url=window.HOUSE_MODEL_URL||(location.protocol!=='file:'?'model/courtyard-house.glb':null);
+  if(url){
+    return loader.loadAsync(url,event=>{
+      if(event.lengthComputable&&event.total>0){
+        const pct=Math.min(100,Math.round(event.loaded/event.total*100));
+        status.textContent=`正在加载三维模型… ${pct}% (${(event.loaded/1048576).toFixed(1)} / ${(event.total/1048576).toFixed(1)} MiB)`;
+      }else if(event.loaded>0){
+        status.textContent=`正在加载三维模型… ${(event.loaded/1048576).toFixed(1)} MiB`;
+      }
+    });
+  }
+  status.textContent='正在加载本地离线三维模型…';
+  await loadFallbackScript('model/scene-data.js');
+  if(!window.HOUSE_MODEL)throw new Error('模型文件未完整加载，请保留 model 与 viewer 文件夹在页面旁边。');
+  return loader.parseAsync(Uint8Array.from(atob(window.HOUSE_MODEL),c=>c.charCodeAt(0)).buffer,'');
+}
+
+async function createDracoLoader(){
+  const dracoLoader=new DRACOLoader();
+  if(!window.HOUSE_DRACO_WRAPPER&&location.protocol==='file:'){
+    await loadFallbackScript('vendor/draco/draco-inline.js');
+  }
+  if(window.HOUSE_DRACO_WRAPPER&&window.HOUSE_DRACO_WASM){
+    const wrapper=window.HOUSE_DRACO_WRAPPER;
+    const wasmB64=window.HOUSE_DRACO_WASM;
+    dracoLoader._loadLibrary=url=>Promise.resolve(
+      url.endsWith('.wasm')?Uint8Array.from(atob(wasmB64),c=>c.charCodeAt(0)).buffer:wrapper
+    );
+  }else{
+    dracoLoader.setDecoderPath('vendor/draco/');
+  }
+  return dracoLoader;
+}
+
 async function load(){
-  if((!window.HOUSE_MODEL&&!window.HOUSE_MODEL_URL)||!data)throw new Error('模型文件未完整加载，请保留 model 与 viewer 文件夹在页面旁边。');
+  if(!data)throw new Error('设计数据未加载，请保留 model 与 viewer 文件夹在页面旁边。');
   const loader=new GLTFLoader();
-  const gltf=window.HOUSE_MODEL_URL?await loader.loadAsync(window.HOUSE_MODEL_URL):
-    await loader.parseAsync(Uint8Array.from(atob(window.HOUSE_MODEL),c=>c.charCodeAt(0)).buffer,'');
+  const dracoLoader=await createDracoLoader();
+  loader.setDRACOLoader(dracoLoader);
+  let gltf;
+  try{
+    gltf=await fetchGlb(loader);
+  }finally{
+    dracoLoader.dispose();
+  }
+  window.HOUSE_DRACO_WRAPPER=null;window.HOUSE_DRACO_WASM=null;
+  status.textContent='正在准备三维场景…';
   const root=gltf.scene;root.updateMatrixWorld(true);
-  const buckets=new Map(),moving=new Map();
+  const buckets=new Map(),moving=new Map(),materialCache=new Map();
   root.traverse(obj=>{
     const meta=obj.userData;if((!meta.motion||!meta.openingId)&&!meta.motorizedDryingId&&!meta.motorizedCable)return;
     const group=new THREE.Group();obj.matrixWorld.decompose(group.position,group.quaternion,group.scale);
@@ -514,28 +589,36 @@ async function load(){
     const group=groupOf(obj),meta={...obj.userData,floorGroup:group};
     let pivot=obj.parent;while(pivot&&!moving.has(pivot))pivot=pivot.parent;
     const part=moving.get(pivot);
-    meta.ceilingLight=obj.name.startsWith('Ceiling_light');
-    meta.furnishing=!!meta.fixtureId||/^(Timber_table|Table_leg|Chair_|Storage_(north_shelf|east_shelf|shelf_upright|covered_box))/.test(obj.name);
+    meta.ceilingLight=!!meta.ceilingLight||obj.name.startsWith('Ceiling_light');
+    meta.furnishing=!!meta.furnishing||!!meta.fixtureId||!!meta.fixtureIds||/^(Timber_table|Table_leg|Chair_|Storage_(north_shelf|east_shelf|shelf_upright|covered_box))/.test(obj.name);
     const attributes=Object.entries(obj.geometry.attributes).sort().map(([name,attr])=>`${name}:${attr.itemSize}:${attr.array.constructor.name}:${attr.normalized}`).join(',');
     // Keep wardrobes and transparent fixtures separate for isolation and depth sorting.
     const identity=meta.wardrobeId||(obj.material.transparent?meta.fixtureId:'')||'';
     const key=[group,pivot?.uuid||'',meta.openingId||'',meta.engineeringFloor||'',obj.material.uuid,!!meta.sectionable,identity,!!meta.ceilingLight,!!meta.interiorCeiling,!!meta.furnishing,!!obj.geometry.index,attributes].join('|');
     if(!buckets.has(key))buckets.set(key,{material:obj.material,meta,part,fixtureIds:new Set(),geometries:[]});
-    const bucket=buckets.get(key);if(meta.fixtureId)bucket.fixtureIds.add(meta.fixtureId);
+    const bucket=buckets.get(key);
+    if(meta.fixtureId)bucket.fixtureIds.add(meta.fixtureId);
+    if(typeof meta.fixtureIds==='string')for(const fid of meta.fixtureIds.split(','))if(fid)bucket.fixtureIds.add(fid);
+    else if(Array.isArray(meta.fixtureIds))for(const fid of meta.fixtureIds)if(fid)bucket.fixtureIds.add(fid);
     const geom=obj.geometry.clone();geom.applyMatrix4(part?new THREE.Matrix4().copy(pivot.matrixWorld).invert().multiply(obj.matrixWorld):obj.matrixWorld);bucket.geometries.push(geom);
   });
   for(const {material,meta,part,fixtureIds,geometries} of buckets.values()){
-    const merged=mergeGeometries(geometries,false);
+    const merged=geometries.length===1?geometries[0]:mergeGeometries(geometries,false);
     if(!merged)throw new Error('无法组合模型几何，请重新导出三维模型。');
-    const mat=material.clone();mat.side=THREE.DoubleSide;
-    if(mat.transparent){mat.opacity=.25;mat.depthWrite=false;}
-    const mesh=new THREE.Mesh(merged,mat);mesh.userData={...meta,fixtureIds:[...fixtureIds]};
-    if(['Electrical','Plumbing','HVAC'].includes(meta.floorGroup)){
-      mat.depthTest=false;mat.depthWrite=false;mesh.renderOrder=3;mesh.castShadow=false;mesh.receiveShadow=false;
+    const isEngOverlay=['Electrical','Plumbing','HVAC'].includes(meta.floorGroup);
+    const matKey=`${material.uuid}|${isEngOverlay?'eng':'std'}|${meta.sectionable?clipBandOf(meta.floorGroup):'noclip'}`;
+    let mat=materialCache.get(matKey);
+    if(!mat){
+      mat=material.clone();mat.side=THREE.DoubleSide;
+      if(mat.transparent){mat.opacity=.25;mat.depthWrite=false;}
+      if(isEngOverlay){mat.depthTest=false;mat.depthWrite=false;}
+      materialCache.set(matKey,mat);uniqueMaterials.add(mat);
     }
+    const mesh=new THREE.Mesh(merged,mat);mesh.userData={...meta,fixtureIds:[...fixtureIds]};
+    if(isEngOverlay){mesh.renderOrder=3;mesh.castShadow=false;mesh.receiveShadow=false;}
     if(!layers[meta.floorGroup]){layers[meta.floorGroup]=new THREE.Group();scene.add(layers[meta.floorGroup]);}
     (part?part.group:layers[meta.floorGroup]).add(mesh);meshes.push(mesh);
-    geometries.forEach(g=>g.dispose());
+    if(geometries.length>1)geometries.forEach(g=>g.dispose());
   }
   scene.updateMatrixWorld(true);
   $('opening').replaceChildren(new Option('选择门窗',''));
@@ -556,7 +639,7 @@ async function load(){
   window.houseViewer={
     getState:()=>({ready,mode,room:selectedRoom?.id||null,indoor,cut:$('cut').checked,roof:$('roof').checked,
       engineering:engineeringSelection(),engineeringVisible:Object.fromEntries(engineeringGroups.map(group=>[group,meshes.filter(mesh=>mesh.userData.floorGroup===group&&mesh.visible&&layers[group]?.visible).length])),
-      groups:Object.fromEntries(Object.entries(layers).map(([name,g])=>[name,g.visible])),meshes:meshes.length,
+      groups:Object.fromEntries(Object.entries(layers).map(([name,g])=>[name,g.visible])),meshes:meshes.length,materials:uniqueMaterials.size,
       decorVisible:new Set(meshes.filter(mesh=>mesh.visible&&layers[mesh.userData.floorGroup]?.visible).flatMap(mesh=>mesh.userData.fixtureIds.filter(id=>id.startsWith('decor-')))).size,
       ceilingsVisible:meshes.filter(mesh=>mesh.userData.interiorCeiling&&mesh.visible&&layers[mesh.userData.floorGroup]?.visible).length,
       sunlight:{enabled:$('sun-enabled').checked,hour:solarHour,playing:solarPlaying,position:sun.position.toArray(),shadows:renderer.shadowMap.enabled,clock:daylightAt(solarHour).clock},
@@ -569,41 +652,44 @@ async function load(){
 load().catch(error=>{status.hidden=false;status.classList.add('error');status.textContent=`三维模型打开失败：${error.message}`;console.error(error);});
 
 function animate(now=performance.now()){
-  requestAnimationFrame(animate);controls.update();
+  rafId=null;
+  const moved=controls.update();
   if(solarPlaying&&now-lastSolarTick>=50){
    solarHour=Math.min(18,solarHour+Math.min((now-lastSolarTick)/1000,.25)*.4);lastSolarTick=now;
    if(solarHour>=18)solarPlaying=false;
    updateDaylight();
   }
-  if(!dirty)return;
-  dirty=false;
-  for(const {room,element} of labels){
-    const visible=ready&&$('labels').checked&&!indoor&&viewState(mode).groups.includes({front:'Front',rear1:'Rear1',rear2:'Rear2'}[room.group]);
-    if(!visible){element.hidden=true;continue;}
-    const [x1,y1,x2,y2]=room.bounds;const point=toWorld((x1+x2)/2,(y1+y2)/2,room.floor+.5).project(camera);
-    element.hidden=point.z>1||point.z<0||Math.abs(point.x)>1||Math.abs(point.y)>1;
-    element.style.left=`${(point.x+1)*.5*container.clientWidth}px`;element.style.top=`${(1-point.y)*.5*container.clientHeight}px`;
-  }
-  for(const label of solarLabels){
-    const point=label.point.clone().project(camera);label.element.hidden=!solarGroup.visible||point.z<0||point.z>1||Math.abs(point.x)>1||Math.abs(point.y)>1;
-    if(!label.element.hidden){label.element.style.left=(point.x+1)*.5*container.clientWidth+'px';label.element.style.top=((1-point.y)*.5*container.clientHeight-24)+'px';}
-  }
-  const occupied=[];
-  for(const label of applianceLabels){
-    const point=label.point.clone().project(camera);
-    const visible=ready&&$('appliance-labels').checked&&$('furniture').checked&&selectedRoom?.id==='front-0'&&point.z>0&&point.z<1&&Math.abs(point.x)<1&&Math.abs(point.y)<1;
-    label.element.hidden=!visible;if(!visible)continue;
-    const w=label.element.offsetWidth,h=label.element.offsetHeight;
-    let x=Math.max(w/2+8,Math.min(container.clientWidth-w/2-8,(point.x+1)*.5*container.clientWidth));
-    let y=(1-point.y)*.5*container.clientHeight;
-    for(let i=0;i<applianceLabels.length;i++){
-      if(!occupied.some(b=>Math.abs(x-b.x)<(w+b.w)/2+4&&Math.abs(y-b.y)<(h+b.h)/2+3))break;
-      y-=h+4;
+  if(dirty||moved){
+    dirty=false;
+    for(const {room,element} of labels){
+      const visible=ready&&$('labels').checked&&!indoor&&viewState(mode).groups.includes({front:'Front',rear1:'Rear1',rear2:'Rear2'}[room.group]);
+      if(!visible){element.hidden=true;continue;}
+      const [x1,y1,x2,y2]=room.bounds;const point=toWorld((x1+x2)/2,(y1+y2)/2,room.floor+.5).project(camera);
+      element.hidden=point.z>1||point.z<0||Math.abs(point.x)>1||Math.abs(point.y)>1;
+      element.style.left=`${(point.x+1)*.5*container.clientWidth}px`;element.style.top=`${(1-point.y)*.5*container.clientHeight}px`;
     }
-    y=Math.max(h/2+8,y);occupied.push({x,y,w,h});label.element.style.left=x+'px';label.element.style.top=y+'px';
+    for(const label of solarLabels){
+      const point=label.point.clone().project(camera);label.element.hidden=!solarGroup.visible||point.z<0||point.z>1||Math.abs(point.x)>1||Math.abs(point.y)>1;
+      if(!label.element.hidden){label.element.style.left=(point.x+1)*.5*container.clientWidth+'px';label.element.style.top=((1-point.y)*.5*container.clientHeight-24)+'px';}
+    }
+    const occupied=[];
+    for(const label of applianceLabels){
+      const point=label.point.clone().project(camera);
+      const visible=ready&&$('appliance-labels').checked&&$('furniture').checked&&selectedRoom?.id==='front-0'&&point.z>0&&point.z<1&&Math.abs(point.x)<1&&Math.abs(point.y)<1;
+      label.element.hidden=!visible;if(!visible)continue;
+      const w=label.element.offsetWidth,h=label.element.offsetHeight;
+      let x=Math.max(w/2+8,Math.min(container.clientWidth-w/2-8,(point.x+1)*.5*container.clientWidth));
+      let y=(1-point.y)*.5*container.clientHeight;
+      for(let i=0;i<applianceLabels.length;i++){
+        if(!occupied.some(b=>Math.abs(x-b.x)<(w+b.w)/2+4&&Math.abs(y-b.y)<(h+b.h)/2+3))break;
+        y-=h+4;
+      }
+      y=Math.max(h/2+8,y);occupied.push({x,y,w,h});label.element.style.left=x+'px';label.element.style.top=y+'px';
+    }
+    const dir=new THREE.Vector3();camera.getWorldDirection(dir);
+    $('compass').style.transform=`rotate(${Math.atan2(dir.x,-dir.z)}rad)`;
+    renderer.render(scene,camera);
   }
-  const dir=new THREE.Vector3();camera.getWorldDirection(dir);
-  $('compass').style.transform=`rotate(${Math.atan2(dir.x,-dir.z)}rad)`;
-  renderer.render(scene,camera);
+  if(solarPlaying||moved||dirty)scheduleRender();
 }
-animate();
+scheduleRender();

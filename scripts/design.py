@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = (15.2, 29.4)
 SITE_BOUNDS = (0,-8,15.2,29.4)
 FORECOURT = dict(bounds=(0,-8,15.2,0),entry_path=(4.8,-8,7.2,0),dimensions_provisional=True)
-STORAGE = dict(bounds=(11.0,-7.4,14.6,0.0),floor=.15,roof_level=3.3,floors=1,
-               position_note='按用户蓝框覆盖右前方整块，尺寸暂按3.6×7.4米示意')
+STORAGE = dict(bounds=(11.0,-7.4,14.6,-0.8),floor=.15,roof_level=3.3,floors=1,
+               position_note='右前方杂物屋暂按3.6×6.6米示意，北端退让至距前屋南墙1.40米以留出通风检修通道')
 FRONT = (0.6, 0.6, 11.4, 6.6)
 REAR = (0.6, 14.4, 11.4, 24.4)
 BAYS = (0.6, 4.2, 7.8, 11.4)
@@ -55,7 +55,7 @@ ROOMS = {
     "rear1": [
         ("起居室", (0.6, 15.6, 4.2, 21.4), "hall"),
         ("公卫", (0.6, 21.4, 2.7, 24.4), "wet"),
-        ("家务 / 公卫前室", (2.7, 21.4, 4.2, 24.4), "service"),
+        ("干区洗手 / 家务前室", (2.7, 21.4, 4.2, 24.4), "service"),
         ("堂屋", (4.2, 15.6, 7.8, 24.4), "hall"),
         ("封闭侧楼梯", (11.4, 16.5, 14.34, 21.88), "stair"),
         ("老人卧室", (7.8, 15.6, 11.4, 21.4), "bed"),
@@ -113,11 +113,11 @@ def walls(group):
         return [
             wall((0.72, 0.72), (11.28, 0.72), w(.70,1.8), {**d(4.08, 2.4),'style':'grand'}, opening(7.86,1.8,'window',1.05,1.4)),
             wall((0.72, 6.48), (11.28, 6.48),
-                 w(1.28,1.0), d(4.08, 2.4, "passage"), opening(7.28,1.0,'window',1.05,1.4)),
+                 w(1.28,1.0), {**d(4.08, 2.4),'style':'glazed','operation':'sliding','label':'前屋通堂 · 朝院防风推拉玻璃门'}, opening(7.28,1.0,'window',1.05,1.4)),
             wall((0.72, 0.72), (0.72, 6.48)),
             wall((11.28, 0.72), (11.28, 6.48)),
             wall((4.2, 0.72), (4.2, 6.48),d(3.83,1.0,swing=-1)),
-            wall((7.8, 0.72), (7.8, 6.48),{**d(3.83,1.0,swing=1),'style':'glazed'}),
+            wall((7.8, 0.72), (7.8, 6.48),{**d(3.83,1.0,swing=1),'style':'glazed','operation':'single_slide','label':'前屋厨房 · 单扇吊轨玻璃移门'}),
         ]
     assert group in ("rear1", "rear2")
     result = [
@@ -139,8 +139,8 @@ def walls(group):
         result[3]=wall((11.28,15.72),(11.28,24.28),d(6.36,.9,swing=1))
         result[4]=wall((4.2,15.72),(4.2,24.28),d(1.28,1.0,swing=-1))
         result[5]=wall((7.8,15.72),(7.8,24.28),d(1.28,1.0,swing=1))
-        result[6]=wall((.72,21.4),(4.2,21.4),d(2.48,.8,swing=-1))
-        result[8]=wall((2.7,21.4),(2.7,24.28),d(.6,.8,swing=-1))
+        result[6]=wall((.72,21.4),(4.2,21.4),d(2.42,.9,swing=-1))
+        result[8]=wall((2.7,21.4),(2.7,24.28),d(.55,.9,swing=-1))
     else:
         result[0]=wall((.72,14.52),(11.28,14.52),d(.16,.9),w(1.55,1.3),w(4.38,1.8),w(7.7,1.3),d(9.50,.9))
         result[2]=wall((.72,14.52),(.72,24.28),w(2.5,1.8),w(7.9,.8))
@@ -158,7 +158,7 @@ def walls(group):
     result[1]['openings'][-1]=w(9.05,.8)
     # Five-column wardrobes use the north wall ends; windows stay beside their cabinet footprints.
     result[1]['openings'][1]=w(2.18,.5) if group=='rear2' else result[1]['openings'][1]
-    result[1]['openings'][3]=w(8.0,.85)
+    result[1]['openings'][3]=w(7.95,1.05)
     result += [wall((14.22,21.76),(14.22,24.28),opening(1.45,.75,'window',1.5,.7)),
                wall((11.28,24.28),(14.22,24.28),opening(.42,1.2,'window',1.5,.7))]
     return result
@@ -262,7 +262,7 @@ def design_data():
     data = dict(units="metres", status="concept / assumed site", site=SITE,
                 front=FRONT, rear=REAR, bays=BAYS, levels=LEVELS, rooms=ROOMS,
                 walls={key: walls(key) for key in ("front", "rear1", "rear2","stair1","stair2","entry","storage")},
-                furniture=furnishings(),decorations=decoration(),room_specs=room_specs(),version="精装方案 O · 浅色精装（Q）",
+                furniture=furnishings(),decorations=decoration(),room_specs=room_specs(),version="精装方案 P／Q · 浅色精装全屋深度优化版（2026-11-24）",
                 occupants=6,front_roof="accessible flat terrace",bridges=BRIDGES,stair=STAIR,
                 courtyard_tree=False,roof_color="red",rear_clearance=5.0,
                 bridge={"bounds":[10.2,6.6,11.4,14.4],"level":3.6,"width":1.2})
@@ -282,7 +282,7 @@ def design_data():
     data['terrace_laundry']=TERRACE_LAUNDRY
     data['upper_laundry']=UPPER_LAUNDRY
     data['terrace_drying']=TERRACE_DRYING
-    data['services_revision']='2026-11-07 / 二楼过厅洗衣与全屋水电复核'
+    data['services_revision']='2026-11-24 / 厨房备菜扩区、干湿分离、东套卫重排、空调短路由与前场预埋深化'
     data['kitchen_exhaust']=KITCHEN_EXHAUST
     data['terrace_layout']=TERRACE_LAYOUT
     data['interior_style']={'name':'暖白木色·简约新中式','source':'用户提供的六张本地风格参考图',
@@ -291,7 +291,7 @@ def design_data():
     data['interior_renderings']=[{'room':view['room'],'title':view['name'],
                                  'path':f"精装效果图/{view['id']}-{view['name']}.png"} for view in INTERIOR_VIEWS]
     data['wardrobe_revision']='2026-11-07 / 三卧室五列衣柜与15扇独立柜门'
-    data['interior_rendering_note']='Q版浅色精装渲染；后排石纹砖、晾衣亭浅色顶棚；五列衣柜及二楼洗衣位置以交互3D为准；非现场照片'
+    data['interior_rendering_note']='2026-11-24 深度优化方案；厨房870mm备菜区、干湿分离、东套卫1.2m台盆、极简双眼皮边吊与防风玻璃门；非现场照片'
     data['entry_route']={'door_y':(17.0,18.1),'hall':'rear2-9','connection':'rear2-8',
                          'interior_change':'L-shaped guest bedroom and independent entry passage'}
     data["engineering"]=engineering_layout(ROOMS,furnishings(),COURTYARD_CANOPY)

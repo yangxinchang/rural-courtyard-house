@@ -5,7 +5,7 @@
   },
   "mesh_objects": {
     "pass": true,
-    "detail": 6053
+    "detail": 6425
   },
   "glb_header": {
     "pass": true,
@@ -13,7 +13,7 @@
   },
   "embedded_glb_matches": {
     "pass": true,
-    "detail": "18.9 MiB embedded"
+    "detail": "2.9 MiB embedded"
   },
   "design_layout_keys": {
     "pass": true
@@ -139,7 +139,7 @@
   },
   "light_palette_note": {
     "pass": true,
-    "detail": "精装方案 O · 浅色精装（Q）"
+    "detail": "精装方案 P／Q · 浅色精装全屋深度优化版（2026-11-24）"
   },
   "gallery_images": {
     "pass": true

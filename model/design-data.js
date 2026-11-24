@@ -87,7 +87,7 @@ window.HOUSE_DESIGN={
         "wet"
       ],
       [
-        "家务 / 公卫前室",
+        "干区洗手 / 家务前室",
         [
           2.7,
           21.4,
@@ -325,11 +325,14 @@ window.HOUSE_DESIGN={
           {
             "offset": 4.08,
             "width": 2.4,
-            "kind": "passage",
+            "kind": "door",
             "sill": 0.0,
             "height": 2.4,
             "swing": 1,
-            "hinge_end": false
+            "hinge_end": false,
+            "style": "glazed",
+            "operation": "sliding",
+            "label": "前屋通堂 · 朝院防风推拉玻璃门"
           },
           {
             "offset": 7.28,
@@ -407,7 +410,9 @@ window.HOUSE_DESIGN={
             "height": 2.4,
             "swing": 1,
             "hinge_end": false,
-            "style": "glazed"
+            "style": "glazed",
+            "operation": "single_slide",
+            "label": "前屋厨房 · 单扇吊轨玻璃移门"
           }
         ],
         "thickness": 0.24
@@ -494,8 +499,8 @@ window.HOUSE_DESIGN={
             "hinge_end": false
           },
           {
-            "offset": 8.0,
-            "width": 0.85,
+            "offset": 7.95,
+            "width": 1.05,
             "kind": "window",
             "sill": 0.85,
             "height": 1.6,
@@ -622,8 +627,8 @@ window.HOUSE_DESIGN={
         ],
         "openings": [
           {
-            "offset": 2.48,
-            "width": 0.8,
+            "offset": 2.42,
+            "width": 0.9,
             "kind": "door",
             "sill": 0.0,
             "height": 2.4,
@@ -644,8 +649,8 @@ window.HOUSE_DESIGN={
         ],
         "openings": [
           {
-            "offset": 0.6,
-            "width": 0.8,
+            "offset": 0.55,
+            "width": 0.9,
             "kind": "door",
             "sill": 0.0,
             "height": 2.4,
@@ -797,8 +802,8 @@ window.HOUSE_DESIGN={
             "hinge_end": false
           },
           {
-            "offset": 8.0,
-            "width": 0.85,
+            "offset": 7.95,
+            "width": 1.05,
             "kind": "window",
             "sill": 0.85,
             "height": 1.6,
@@ -1365,11 +1370,11 @@ window.HOUSE_DESIGN={
       {
         "a": [
           11.12,
-          -0.12
+          -0.92
         ],
         "b": [
           14.48,
-          -0.12
+          -0.92
         ],
         "openings": [],
         "thickness": 0.24
@@ -1381,7 +1386,7 @@ window.HOUSE_DESIGN={
         ],
         "b": [
           14.48,
-          -0.12
+          -0.92
         ],
         "openings": [],
         "thickness": 0.24
@@ -1393,7 +1398,7 @@ window.HOUSE_DESIGN={
         ],
         "b": [
           11.12,
-          -0.12
+          -0.92
         ],
         "openings": [
           {
@@ -1487,9 +1492,9 @@ window.HOUSE_DESIGN={
         "room": 0,
         "bounds": [
           10.59,
-          1.2,
+          0.95,
           11.09,
-          1.82
+          1.53
         ],
         "name": "猛火灶 1（示意）",
         "height": 0.93,
@@ -1502,9 +1507,9 @@ window.HOUSE_DESIGN={
         "room": 0,
         "bounds": [
           10.59,
-          3.05,
+          3.1,
           11.09,
-          3.73
+          3.78
         ],
         "name": "水槽",
         "height": 0.93,
@@ -1626,7 +1631,7 @@ window.HOUSE_DESIGN={
         "bounds": [
           9.0,
           5.76,
-          9.6,
+          9.56,
           6.23
         ],
         "name": "微波炉预留",
@@ -1635,30 +1640,30 @@ window.HOUSE_DESIGN={
         "z": 0.94
       },
       {
-        "kind": "griddle",
+        "kind": "ricecooker",
         "room": 0,
         "bounds": [
-          9.04,
-          0.91,
-          9.53,
-          1.36
+          9.68,
+          5.8,
+          10.08,
+          6.2
         ],
-        "name": "电饼铛操作位",
-        "height": 0.14,
+        "name": "电饭煲操作位",
+        "height": 0.35,
         "rotation": 0,
         "z": 0.94
       },
       {
-        "kind": "ricecooker",
+        "kind": "griddle",
         "room": 0,
         "bounds": [
-          9.75,
-          0.91,
-          10.15,
-          1.31
+          10.18,
+          5.78,
+          10.66,
+          6.22
         ],
-        "name": "电饭煲操作位",
-        "height": 0.35,
+        "name": "电饼铛操作位",
+        "height": 0.14,
         "rotation": 0,
         "z": 0.94
       },
@@ -1667,9 +1672,9 @@ window.HOUSE_DESIGN={
         "room": 0,
         "bounds": [
           10.59,
-          1.94,
+          1.65,
           11.09,
-          2.56
+          2.23
         ],
         "name": "猛火灶 2（示意）",
         "height": 0.93,
@@ -1777,28 +1782,15 @@ window.HOUSE_DESIGN={
         "rotation": 180
       },
       {
-        "kind": "washer",
-        "room": 2,
-        "bounds": [
-          3.36,
-          23.42,
-          4.02,
-          24.08
-        ],
-        "name": "洗衣机",
-        "height": 0.88,
-        "rotation": 0
-      },
-      {
         "kind": "cabinet",
         "room": 2,
         "bounds": [
-          2.88,
-          23.42,
-          3.33,
-          24.08
+          2.86,
+          22.86,
+          3.3,
+          23.42
         ],
-        "name": "窗下家务矮柜",
+        "name": "扫拖基站与家政收纳",
         "height": 0.76,
         "rotation": 0
       },
@@ -1843,26 +1835,13 @@ window.HOUSE_DESIGN={
         "rotation": 0
       },
       {
-        "kind": "vanity",
-        "room": 1,
-        "bounds": [
-          0.91,
-          21.75,
-          1.38,
-          22.35
-        ],
-        "name": "洗手台 / 镜柜",
-        "height": 0.82,
-        "rotation": 0
-      },
-      {
         "kind": "shower",
         "room": 7,
         "bounds": [
-          11.65,
-          23.2,
+          11.55,
+          23.22,
           13.3,
-          24.06
+          24.1
         ],
         "name": "北侧淋浴区",
         "height": 2.05,
@@ -1872,10 +1851,10 @@ window.HOUSE_DESIGN={
         "kind": "wc",
         "room": 7,
         "bounds": [
-          13.31,
-          22.7,
-          14.02,
-          23.2
+          13.36,
+          22.76,
+          14.06,
+          23.26
         ],
         "name": "坐便器",
         "height": 0.72,
@@ -1885,15 +1864,41 @@ window.HOUSE_DESIGN={
         "kind": "vanity",
         "room": 7,
         "bounds": [
+          12.35,
+          21.92,
           13.55,
-          22.03,
-          14.02,
-          22.63
+          22.42
         ],
-        "name": "洗手台 / 镜柜",
+        "name": "南墙 1.2m 宽洗手台 / 镜柜",
         "height": 0.82,
-        "rotation": 180,
+        "rotation": 90,
         "open_shelf": true
+      },
+      {
+        "kind": "vanity",
+        "room": 2,
+        "bounds": [
+          2.9,
+          23.56,
+          4.02,
+          24.12
+        ],
+        "name": "干区外置洗手台 / 镜柜",
+        "height": 0.82,
+        "rotation": 270
+      },
+      {
+        "kind": "console",
+        "room": 3,
+        "bounds": [
+          7.14,
+          23.62,
+          7.56,
+          24.04
+        ],
+        "name": "移动保温传菜餐车",
+        "height": 0.78,
+        "rotation": 0
       },
       {
         "kind": "armchair",
@@ -2297,10 +2302,10 @@ window.HOUSE_DESIGN={
         "kind": "shower",
         "room": 7,
         "bounds": [
-          11.65,
-          23.2,
+          11.55,
+          23.22,
           13.3,
-          24.06
+          24.1
         ],
         "name": "北侧淋浴区",
         "height": 2.05,
@@ -2310,10 +2315,10 @@ window.HOUSE_DESIGN={
         "kind": "wc",
         "room": 7,
         "bounds": [
-          13.31,
-          22.7,
-          14.02,
-          23.2
+          13.36,
+          22.76,
+          14.06,
+          23.26
         ],
         "name": "坐便器",
         "height": 0.72,
@@ -2323,14 +2328,14 @@ window.HOUSE_DESIGN={
         "kind": "vanity",
         "room": 7,
         "bounds": [
+          12.35,
+          21.92,
           13.55,
-          22.03,
-          14.02,
-          22.63
+          22.42
         ],
-        "name": "洗手台 / 镜柜",
+        "name": "南墙 1.2m 宽洗手台 / 镜柜",
         "height": 0.82,
-        "rotation": 180
+        "rotation": 90
       },
       {
         "kind": "desk",
@@ -2492,20 +2497,6 @@ window.HOUSE_DESIGN={
       },
       {
         "kind": "cove",
-        "room": 0,
-        "bounds": [
-          7.96,
-          0.88,
-          11.12,
-          6.32
-        ],
-        "name": "暖白叠级顶面与暗藏灯槽",
-        "z": 2.88,
-        "height": 0.1,
-        "material": "oak"
-      },
-      {
-        "kind": "cove",
         "room": 1,
         "bounds": [
           4.36,
@@ -2513,23 +2504,9 @@ window.HOUSE_DESIGN={
           7.64,
           6.32
         ],
-        "name": "暖白叠级顶面与暗藏灯槽",
+        "name": "极简双眼皮边吊与闭合灯槽",
         "z": 2.88,
-        "height": 0.1,
-        "material": "oak"
-      },
-      {
-        "kind": "cove",
-        "room": 2,
-        "bounds": [
-          0.88,
-          0.88,
-          4.04,
-          6.32
-        ],
-        "name": "暖白叠级顶面与暗藏灯槽",
-        "z": 2.88,
-        "height": 0.1,
+        "height": 0.09,
         "material": "oak"
       },
       {
@@ -2544,6 +2521,34 @@ window.HOUSE_DESIGN={
         "name": "通堂木格栅背景",
         "z": 0.1,
         "height": 2.35,
+        "material": "oak"
+      },
+      {
+        "kind": "slats",
+        "room": 1,
+        "bounds": [
+          4.36,
+          5.66,
+          4.9,
+          5.72
+        ],
+        "name": "通堂北端西侧端景格栅屏风",
+        "z": 0.04,
+        "height": 2.55,
+        "material": "oak"
+      },
+      {
+        "kind": "slats",
+        "room": 1,
+        "bounds": [
+          7.1,
+          5.66,
+          7.64,
+          5.72
+        ],
+        "name": "通堂北端东侧端景格栅屏风",
+        "z": 0.04,
+        "height": 2.55,
         "material": "oak"
       },
       {
@@ -2637,9 +2642,9 @@ window.HOUSE_DESIGN={
         "room": 7,
         "bounds": [
           14.03,
-          22.72,
+          22.78,
           14.1,
-          23.18
+          23.24
         ],
         "name": "坐便区扶手意向",
         "z": 0.74,
@@ -2745,27 +2750,13 @@ window.HOUSE_DESIGN={
         "material": "quartz"
       },
       {
-        "kind": "lightstrip",
-        "room": 1,
-        "bounds": [
-          0.91,
-          21.81,
-          0.935,
-          22.290000000000003
-        ],
-        "name": "洗手台镜前灯",
-        "z": 1.88,
-        "height": 0.045,
-        "material": "light"
-      },
-      {
         "kind": "shelf",
         "room": 7,
         "bounds": [
-          11.83,
-          23.86,
-          12.280000000000001,
-          24.119999999999997
+          11.73,
+          23.900000000000002,
+          12.180000000000001,
+          24.16
         ],
         "name": "淋浴置物层板",
         "z": 1.25,
@@ -2776,10 +2767,24 @@ window.HOUSE_DESIGN={
         "kind": "lightstrip",
         "room": 7,
         "bounds": [
-          13.985,
-          22.09,
-          14.01,
-          22.57
+          12.43,
+          21.92,
+          13.47,
+          21.948
+        ],
+        "name": "洗手台镜前灯",
+        "z": 1.88,
+        "height": 0.045,
+        "material": "light"
+      },
+      {
+        "kind": "lightstrip",
+        "room": 2,
+        "bounds": [
+          2.98,
+          24.092000000000002,
+          3.9399999999999995,
+          24.12
         ],
         "name": "洗手台镜前灯",
         "z": 1.88,
@@ -2851,9 +2856,9 @@ window.HOUSE_DESIGN={
           4.04,
           21.24
         ],
-        "name": "暖白叠级顶面与暗藏灯槽",
+        "name": "极简双眼皮边吊与闭合灯槽",
         "z": 2.88,
-        "height": 0.1,
+        "height": 0.09,
         "material": "oak"
       },
       {
@@ -2865,42 +2870,14 @@ window.HOUSE_DESIGN={
           7.64,
           24.12
         ],
-        "name": "暖白叠级顶面与暗藏灯槽",
+        "name": "极简双眼皮边吊与闭合灯槽",
         "z": 2.88,
-        "height": 0.1,
+        "height": 0.09,
         "material": "oak",
         "north_gap": [
           5.22,
           6.78
         ]
-      },
-      {
-        "kind": "cove",
-        "room": 5,
-        "bounds": [
-          7.96,
-          15.88,
-          11.12,
-          21.24
-        ],
-        "name": "暖白叠级顶面与暗藏灯槽",
-        "z": 2.88,
-        "height": 0.1,
-        "material": "oak"
-      },
-      {
-        "kind": "cove",
-        "room": 6,
-        "bounds": [
-          7.96,
-          21.44,
-          11.12,
-          24.12
-        ],
-        "name": "暖白叠级顶面与暗藏灯槽",
-        "z": 2.88,
-        "height": 0.1,
-        "material": "oak"
       },
       {
         "kind": "slats",
@@ -3018,10 +2995,10 @@ window.HOUSE_DESIGN={
         "kind": "lightstrip",
         "room": 7,
         "bounds": [
-          13.57,
-          22.1,
-          13.6,
-          22.55
+          12.5,
+          21.95,
+          13.4,
+          21.98
         ],
         "name": "台盆下夜间导向灯",
         "z": 0.377,
@@ -3300,10 +3277,10 @@ window.HOUSE_DESIGN={
         "kind": "shelf",
         "room": 7,
         "bounds": [
-          11.83,
-          23.86,
-          12.280000000000001,
-          24.119999999999997
+          11.73,
+          23.900000000000002,
+          12.180000000000001,
+          24.16
         ],
         "name": "淋浴置物层板",
         "z": 1.25,
@@ -3314,10 +3291,10 @@ window.HOUSE_DESIGN={
         "kind": "lightstrip",
         "room": 7,
         "bounds": [
-          13.985,
-          22.09,
-          14.01,
-          22.57
+          12.43,
+          21.92,
+          13.47,
+          21.948
         ],
         "name": "洗手台镜前灯",
         "z": 1.88,
@@ -3361,24 +3338,10 @@ window.HOUSE_DESIGN={
           0.86,
           18.78
         ],
-        "name": "主卧西窗内嵌透光罗马帘",
+        "name": "主卧西窗内嵌全遮光蜂巢隔热帘",
         "z": 1.28,
         "height": 1.16,
         "material": "fabric"
-      },
-      {
-        "kind": "cove",
-        "room": 0,
-        "bounds": [
-          0.88,
-          16.3,
-          4.04,
-          21.24
-        ],
-        "name": "暖白叠级顶面与暗藏灯槽",
-        "z": 2.88,
-        "height": 0.1,
-        "material": "oak"
       },
       {
         "kind": "cove",
@@ -3389,42 +3352,14 @@ window.HOUSE_DESIGN={
           7.64,
           24.12
         ],
-        "name": "暖白叠级顶面与暗藏灯槽",
+        "name": "极简双眼皮边吊与闭合灯槽",
         "z": 2.88,
-        "height": 0.1,
+        "height": 0.09,
         "material": "oak",
         "north_gap": [
           5.22,
           6.78
         ]
-      },
-      {
-        "kind": "cove",
-        "room": 5,
-        "bounds": [
-          7.96,
-          16.3,
-          9.64,
-          21.24
-        ],
-        "name": "暖白叠级顶面与暗藏灯槽",
-        "z": 2.88,
-        "height": 0.1,
-        "material": "oak"
-      },
-      {
-        "kind": "cove",
-        "room": 6,
-        "bounds": [
-          7.96,
-          21.44,
-          11.12,
-          24.12
-        ],
-        "name": "暖白叠级顶面与暗藏灯槽",
-        "z": 2.88,
-        "height": 0.1,
-        "material": "oak"
       },
       {
         "kind": "slats",
@@ -3664,7 +3599,7 @@ window.HOUSE_DESIGN={
       "id": "rear1-2",
       "group": "rear1",
       "index": 2,
-      "name": "家务 / 公卫前室",
+      "name": "干区洗手 / 家务前室",
       "bounds": [
         2.7,
         21.4,
@@ -4034,7 +3969,7 @@ window.HOUSE_DESIGN={
       "floor": 3.6
     }
   ],
-  "version": "精装方案 O · 浅色精装（Q）",
+  "version": "精装方案 P／Q · 浅色精装全屋深度优化版（2026-11-24）",
   "occupants": 6,
   "front_roof": "accessible flat terrace",
   "bridges": [
@@ -4142,12 +4077,12 @@ window.HOUSE_DESIGN={
       11.0,
       -7.4,
       14.6,
-      0.0
+      -0.8
     ],
     "floor": 0.15,
     "roof_level": 3.3,
     "floors": 1,
-    "position_note": "按用户蓝框覆盖右前方整块，尺寸暂按3.6×7.4米示意"
+    "position_note": "右前方杂物屋暂按3.6×6.6米示意，北端退让至距前屋南墙1.40米以留出通风检修通道"
   },
   "east_canopy": {
     "bounds": [
@@ -4538,7 +4473,7 @@ window.HOUSE_DESIGN={
     },
     "note": "亭内电动升降晾衣；桌椅和东侧旧晾衣架取消，水池保留；载荷及锚固按机型校核"
   },
-  "services_revision": "2026-11-07 / 二楼过厅洗衣与全屋水电复核",
+  "services_revision": "2026-11-24 / 厨房备菜扩区、干湿分离、东套卫重排、空调短路由与前场预埋深化",
   "kitchen_exhaust": {
     "points": [
       [
@@ -4663,7 +4598,7 @@ window.HOUSE_DESIGN={
     }
   ],
   "wardrobe_revision": "2026-11-07 / 三卧室五列衣柜与15扇独立柜门",
-  "interior_rendering_note": "Q版浅色精装渲染；后排石纹砖、晾衣亭浅色顶棚；五列衣柜及二楼洗衣位置以交互3D为准；非现场照片",
+  "interior_rendering_note": "2026-11-24 深度优化方案；厨房870mm备菜区、干湿分离、东套卫1.2m台盆、极简双眼皮边吊与防风玻璃门；非现场照片",
   "entry_route": {
     "door_y": [
       17.0,
@@ -7642,12 +7577,12 @@ window.HOUSE_DESIGN={
           ],
           [
             11.12,
-            2.72,
+            2.38,
             3.41
           ],
           [
             11.12,
-            2.72,
+            2.38,
             2.35
           ]
         ],
@@ -7756,17 +7691,17 @@ window.HOUSE_DESIGN={
             3.41
           ],
           [
-            8.65,
+            8.95,
             6.1,
             3.41
           ],
           [
-            8.65,
+            8.95,
             6.32,
             3.41
           ],
           [
-            8.65,
+            8.95,
             6.32,
             1.65
           ]
@@ -7796,23 +7731,23 @@ window.HOUSE_DESIGN={
             3.41
           ],
           [
-            8.6,
+            9.88,
             6.1,
             3.41
           ],
           [
-            8.6,
-            0.86,
+            9.88,
+            6.32,
             3.41
           ],
           [
-            8.6,
-            0.86,
+            9.88,
+            6.32,
             1.5
           ]
         ],
         "floor": "front",
-        "label": "K7 电饼铛电源",
+        "label": "K8 电饭煲电源",
         "circuit": "DB0-A07",
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
@@ -7836,23 +7771,23 @@ window.HOUSE_DESIGN={
             3.41
           ],
           [
-            10.7,
+            10.42,
             6.1,
             3.41
           ],
           [
-            10.7,
-            0.86,
+            10.42,
+            6.32,
             3.41
           ],
           [
-            10.7,
-            0.86,
+            10.42,
+            6.32,
             1.5
           ]
         ],
         "floor": "front",
-        "label": "K8 电饭煲电源",
+        "label": "K7 电饼铛电源",
         "circuit": "DB0-A08",
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
@@ -7992,7 +7927,7 @@ window.HOUSE_DESIGN={
           ]
         ],
         "floor": "rear1",
-        "label": "L3 家务 / 公卫前室照明",
+        "label": "L3 干区洗手 / 家务前室照明",
         "circuit": "DB1-L",
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
@@ -8027,7 +7962,7 @@ window.HOUSE_DESIGN={
           ]
         ],
         "floor": "rear1",
-        "label": "S3 家务 / 公卫前室普通插座",
+        "label": "S3 干区洗手 / 家务前室普通插座",
         "circuit": "DB1-S",
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
@@ -8431,41 +8366,6 @@ window.HOUSE_DESIGN={
             3.41
           ],
           [
-            4.04,
-            16.1,
-            3.41
-          ],
-          [
-            4.04,
-            23.25,
-            3.41
-          ],
-          [
-            4.04,
-            23.25,
-            1.45
-          ]
-        ],
-        "floor": "rear1",
-        "label": "W1 洗衣机专用",
-        "circuit": "DB1-A01",
-        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
-      },
-      {
-        "id": "R-052",
-        "system": "electric",
-        "points": [
-          [
-            7.62,
-            16.1,
-            1.7
-          ],
-          [
-            7.62,
-            16.1,
-            3.41
-          ],
-          [
             11.12,
             16.1,
             3.41
@@ -8487,7 +8387,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-053",
+        "id": "R-052",
         "system": "electric",
         "points": [
           [
@@ -8522,7 +8422,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-054",
+        "id": "R-053",
         "system": "electric",
         "points": [
           [
@@ -8562,7 +8462,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-055",
+        "id": "R-054",
         "system": "electric",
         "points": [
           [
@@ -8602,7 +8502,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-056",
+        "id": "R-055",
         "system": "electric",
         "points": [
           [
@@ -8642,7 +8542,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-057",
+        "id": "R-056",
         "system": "electric",
         "points": [
           [
@@ -8682,7 +8582,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-058",
+        "id": "R-057",
         "system": "electric",
         "points": [
           [
@@ -8722,7 +8622,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-059",
+        "id": "R-058",
         "system": "electric",
         "points": [
           [
@@ -8762,7 +8662,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-060",
+        "id": "R-059",
         "system": "electric",
         "points": [
           [
@@ -8802,7 +8702,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-061",
+        "id": "R-060",
         "system": "electric",
         "points": [
           [
@@ -8842,7 +8742,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-062",
+        "id": "R-061",
         "system": "electric",
         "points": [
           [
@@ -8882,7 +8782,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-063",
+        "id": "R-062",
         "system": "electric",
         "points": [
           [
@@ -8922,7 +8822,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-064",
+        "id": "R-063",
         "system": "electric",
         "points": [
           [
@@ -8962,7 +8862,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-065",
+        "id": "R-064",
         "system": "electric",
         "points": [
           [
@@ -9002,7 +8902,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-066",
+        "id": "R-065",
         "system": "electric",
         "points": [
           [
@@ -9042,7 +8942,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-067",
+        "id": "R-066",
         "system": "electric",
         "points": [
           [
@@ -9082,7 +8982,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-068",
+        "id": "R-067",
         "system": "electric",
         "points": [
           [
@@ -9122,7 +9022,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-069",
+        "id": "R-068",
         "system": "electric",
         "points": [
           [
@@ -9162,7 +9062,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-070",
+        "id": "R-069",
         "system": "electric",
         "points": [
           [
@@ -9202,7 +9102,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-071",
+        "id": "R-070",
         "system": "electric",
         "points": [
           [
@@ -9242,7 +9142,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-072",
+        "id": "R-071",
         "system": "electric",
         "points": [
           [
@@ -9282,7 +9182,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-073",
+        "id": "R-072",
         "system": "electric",
         "points": [
           [
@@ -9322,7 +9222,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-074",
+        "id": "R-073",
         "system": "electric",
         "points": [
           [
@@ -9353,6 +9253,46 @@ window.HOUSE_DESIGN={
           [
             10.8,
             8,
+            6.28
+          ]
+        ],
+        "floor": "rear2",
+        "label": "BR 二层东侧雨廊照明预留",
+        "circuit": "DB2-L",
+        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
+      },
+      {
+        "id": "R-074",
+        "system": "electric",
+        "points": [
+          [
+            7.6,
+            18.6,
+            5.0
+          ],
+          [
+            7.6,
+            18.6,
+            6.71
+          ],
+          [
+            7.6,
+            16.1,
+            6.71
+          ],
+          [
+            10.8,
+            16.1,
+            6.71
+          ],
+          [
+            10.8,
+            10.5,
+            6.71
+          ],
+          [
+            10.8,
+            10.5,
             6.28
           ]
         ],
@@ -9387,12 +9327,12 @@ window.HOUSE_DESIGN={
           ],
           [
             10.8,
-            10.5,
+            13,
             6.71
           ],
           [
             10.8,
-            10.5,
+            13,
             6.28
           ]
         ],
@@ -9403,46 +9343,6 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "R-076",
-        "system": "electric",
-        "points": [
-          [
-            7.6,
-            18.6,
-            5.0
-          ],
-          [
-            7.6,
-            18.6,
-            6.71
-          ],
-          [
-            7.6,
-            16.1,
-            6.71
-          ],
-          [
-            10.8,
-            16.1,
-            6.71
-          ],
-          [
-            10.8,
-            13,
-            6.71
-          ],
-          [
-            10.8,
-            13,
-            6.28
-          ]
-        ],
-        "floor": "rear2",
-        "label": "BR 二层东侧雨廊照明预留",
-        "circuit": "DB2-L",
-        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
-      },
-      {
-        "id": "R-077",
         "system": "electric",
         "points": [
           [
@@ -9473,11 +9373,11 @@ window.HOUSE_DESIGN={
         ],
         "floor": "rear1",
         "label": "VF 东套卫排风电源预留",
-        "circuit": "DB1-A02",
+        "circuit": "DB1-A01",
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-078",
+        "id": "R-077",
         "system": "electric",
         "points": [
           [
@@ -9517,7 +9417,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-079",
+        "id": "R-078",
         "system": "electric",
         "points": [
           [
@@ -9557,7 +9457,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-080",
+        "id": "R-079",
         "system": "electric",
         "points": [
           [
@@ -9588,11 +9488,11 @@ window.HOUSE_DESIGN={
         ],
         "floor": "rear1",
         "label": "AC-2 空调专用电源预留",
-        "circuit": "DB1-A03",
+        "circuit": "DB1-A02",
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-081",
+        "id": "R-080",
         "system": "electric",
         "points": [
           [
@@ -9623,11 +9523,11 @@ window.HOUSE_DESIGN={
         ],
         "floor": "rear1",
         "label": "AC-3 空调专用电源预留",
-        "circuit": "DB1-A04",
+        "circuit": "DB1-A03",
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-082",
+        "id": "R-081",
         "system": "electric",
         "points": [
           [
@@ -9667,7 +9567,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-083",
+        "id": "R-082",
         "system": "electric",
         "points": [
           [
@@ -9707,7 +9607,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-084",
+        "id": "R-083",
         "system": "electric",
         "points": [
           [
@@ -9747,7 +9647,82 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
+        "id": "R-084",
+        "system": "electric",
+        "points": [
+          [
+            7.62,
+            16.1,
+            1.7
+          ],
+          [
+            7.62,
+            16.1,
+            3.41
+          ],
+          [
+            7.4,
+            16.1,
+            3.41
+          ],
+          [
+            7.4,
+            23.8,
+            3.41
+          ],
+          [
+            7.4,
+            23.8,
+            2.75
+          ]
+        ],
+        "floor": "rear1",
+        "label": "AC-7 空调专用电源预留",
+        "circuit": "DB1-A04",
+        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
+      },
+      {
         "id": "R-085",
+        "system": "electric",
+        "points": [
+          [
+            7.62,
+            1.65,
+            1.7
+          ],
+          [
+            7.62,
+            1.65,
+            3.41
+          ],
+          [
+            7.62,
+            6.1,
+            3.41
+          ],
+          [
+            8.15,
+            6.1,
+            3.41
+          ],
+          [
+            8.15,
+            2.8,
+            3.41
+          ],
+          [
+            8.15,
+            2.8,
+            2.75
+          ]
+        ],
+        "floor": "front",
+        "label": "AC-8 空调专用电源预留",
+        "circuit": "DB0-A10",
+        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
+      },
+      {
+        "id": "R-086",
         "system": "electric",
         "points": [
           [
@@ -9787,7 +9762,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-086",
+        "id": "R-087",
         "system": "electric",
         "points": [
           [
@@ -9827,7 +9802,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-087",
+        "id": "R-088",
         "system": "electric",
         "points": [
           [
@@ -9867,41 +9842,6 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-088",
-        "system": "electric",
-        "points": [
-          [
-            7.62,
-            16.1,
-            1.7
-          ],
-          [
-            7.62,
-            16.1,
-            3.41
-          ],
-          [
-            0.9225,
-            16.1,
-            3.41
-          ],
-          [
-            0.9225,
-            22.05,
-            3.41
-          ],
-          [
-            0.9225,
-            22.05,
-            2.18
-          ]
-        ],
-        "floor": "rear1",
-        "label": "DECO 洗手台镜前灯 预留",
-        "circuit": "DB1-L",
-        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
-      },
-      {
         "id": "R-089",
         "system": "electric",
         "points": [
@@ -9916,18 +9856,18 @@ window.HOUSE_DESIGN={
             3.41
           ],
           [
-            13.9975,
+            12.95,
             16.1,
             3.41
           ],
           [
-            13.9975,
-            22.33,
+            12.95,
+            21.934,
             3.41
           ],
           [
-            13.9975,
-            22.33,
+            12.95,
+            21.934,
             2.18
           ]
         ],
@@ -9951,23 +9891,23 @@ window.HOUSE_DESIGN={
             3.41
           ],
           [
-            11.135,
+            3.46,
             16.1,
             3.41
           ],
           [
-            11.135,
-            19.1,
+            3.46,
+            24.106,
             3.41
           ],
           [
-            11.135,
-            19.1,
-            1.6
+            3.46,
+            24.106,
+            2.18
           ]
         ],
         "floor": "rear1",
-        "label": "DECO 床头两侧阅读灯 预留",
+        "label": "DECO 洗手台镜前灯 预留",
         "circuit": "DB1-L",
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
@@ -9992,6 +9932,41 @@ window.HOUSE_DESIGN={
           ],
           [
             11.135,
+            19.1,
+            3.41
+          ],
+          [
+            11.135,
+            19.1,
+            1.6
+          ]
+        ],
+        "floor": "rear1",
+        "label": "DECO 床头两侧阅读灯 预留",
+        "circuit": "DB1-L",
+        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
+      },
+      {
+        "id": "R-092",
+        "system": "electric",
+        "points": [
+          [
+            7.62,
+            16.1,
+            1.7
+          ],
+          [
+            7.62,
+            16.1,
+            3.41
+          ],
+          [
+            11.135,
+            16.1,
+            3.41
+          ],
+          [
+            11.135,
             21.55,
             3.41
           ],
@@ -10007,7 +9982,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-092",
+        "id": "R-093",
         "system": "electric",
         "points": [
           [
@@ -10042,7 +10017,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-093",
+        "id": "R-094",
         "system": "electric",
         "points": [
           [
@@ -10077,7 +10052,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-094",
+        "id": "R-095",
         "system": "electric",
         "points": [
           [
@@ -10112,7 +10087,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-095",
+        "id": "R-096",
         "system": "electric",
         "points": [
           [
@@ -10147,7 +10122,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-096",
+        "id": "R-097",
         "system": "electric",
         "points": [
           [
@@ -10182,7 +10157,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-097",
+        "id": "R-098",
         "system": "electric",
         "points": [
           [
@@ -10196,18 +10171,18 @@ window.HOUSE_DESIGN={
             3.41
           ],
           [
-            13.585,
+            12.95,
             16.1,
             3.41
           ],
           [
-            13.585,
-            22.325,
+            12.95,
+            21.965,
             3.41
           ],
           [
-            13.585,
-            22.325,
+            12.95,
+            21.965,
             0.677
           ]
         ],
@@ -10217,7 +10192,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-098",
+        "id": "R-099",
         "system": "electric",
         "points": [
           [
@@ -10257,46 +10232,6 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-099",
-        "system": "electric",
-        "points": [
-          [
-            7.6,
-            18.6,
-            5.0
-          ],
-          [
-            7.6,
-            18.6,
-            6.71
-          ],
-          [
-            7.6,
-            16.1,
-            6.71
-          ],
-          [
-            0.9225,
-            16.1,
-            6.71
-          ],
-          [
-            0.9225,
-            22.05,
-            6.71
-          ],
-          [
-            0.9225,
-            22.05,
-            5.48
-          ]
-        ],
-        "floor": "rear2",
-        "label": "DECO 洗手台镜前灯 预留",
-        "circuit": "DB2-L",
-        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
-      },
-      {
         "id": "R-100",
         "system": "electric",
         "points": [
@@ -10316,18 +10251,18 @@ window.HOUSE_DESIGN={
             6.71
           ],
           [
-            13.9975,
+            0.9225,
             16.1,
             6.71
           ],
           [
-            13.9975,
-            22.33,
+            0.9225,
+            22.05,
             6.71
           ],
           [
-            13.9975,
-            22.33,
+            0.9225,
+            22.05,
             5.48
           ]
         ],
@@ -10356,23 +10291,23 @@ window.HOUSE_DESIGN={
             6.71
           ],
           [
-            0.865,
+            12.95,
             16.1,
             6.71
           ],
           [
-            0.865,
-            16.75,
+            12.95,
+            21.934,
             6.71
           ],
           [
-            0.865,
-            16.75,
-            4.9
+            12.95,
+            21.934,
+            5.48
           ]
         ],
         "floor": "rear2",
-        "label": "DECO 床头两侧阅读灯 预留",
+        "label": "DECO 洗手台镜前灯 预留",
         "circuit": "DB2-L",
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
@@ -10402,6 +10337,46 @@ window.HOUSE_DESIGN={
           ],
           [
             0.865,
+            16.75,
+            6.71
+          ],
+          [
+            0.865,
+            16.75,
+            4.9
+          ]
+        ],
+        "floor": "rear2",
+        "label": "DECO 床头两侧阅读灯 预留",
+        "circuit": "DB2-L",
+        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
+      },
+      {
+        "id": "R-103",
+        "system": "electric",
+        "points": [
+          [
+            7.6,
+            18.6,
+            5.0
+          ],
+          [
+            7.6,
+            18.6,
+            6.71
+          ],
+          [
+            7.6,
+            16.1,
+            6.71
+          ],
+          [
+            0.865,
+            16.1,
+            6.71
+          ],
+          [
+            0.865,
             19.53,
             6.71
           ],
@@ -10417,7 +10392,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-103",
+        "id": "R-104",
         "system": "electric",
         "points": [
           [
@@ -10457,7 +10432,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-104",
+        "id": "R-105",
         "system": "electric",
         "points": [
           [
@@ -10497,7 +10472,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-105",
+        "id": "R-106",
         "system": "cold",
         "points": [
           [
@@ -10540,7 +10515,7 @@ window.HOUSE_DESIGN={
         "label": "CW 外围供水干管（埋深待定）"
       },
       {
-        "id": "R-106",
+        "id": "R-107",
         "system": "cold",
         "points": [
           [
@@ -10573,7 +10548,7 @@ window.HOUSE_DESIGN={
         "label": "热源进水"
       },
       {
-        "id": "R-107",
+        "id": "R-108",
         "system": "hot",
         "points": [
           [
@@ -10611,7 +10586,7 @@ window.HOUSE_DESIGN={
         "label": "HW 外围热水分配（保温/循环待深化）"
       },
       {
-        "id": "R-108",
+        "id": "R-109",
         "system": "hot",
         "points": [
           [
@@ -10634,7 +10609,7 @@ window.HOUSE_DESIGN={
         "label": "HW 西侧支干管"
       },
       {
-        "id": "R-109",
+        "id": "R-110",
         "system": "waste",
         "points": [
           [
@@ -10662,7 +10637,7 @@ window.HOUSE_DESIGN={
         "label": "WW 西卫浴/洗衣至屋后检查井"
       },
       {
-        "id": "R-110",
+        "id": "R-111",
         "system": "waste",
         "points": [
           [
@@ -10690,7 +10665,7 @@ window.HOUSE_DESIGN={
         "label": "WW 东卫浴至屋后检查井"
       },
       {
-        "id": "R-111",
+        "id": "R-112",
         "system": "waste",
         "points": [
           [
@@ -10718,7 +10693,7 @@ window.HOUSE_DESIGN={
         "label": "WW 西检查井至汇集井"
       },
       {
-        "id": "R-112",
+        "id": "R-113",
         "system": "waste",
         "points": [
           [
@@ -10746,7 +10721,7 @@ window.HOUSE_DESIGN={
         "label": "WW 东检查井至汇集井"
       },
       {
-        "id": "R-113",
+        "id": "R-114",
         "system": "waste",
         "points": [
           [
@@ -10774,7 +10749,7 @@ window.HOUSE_DESIGN={
         "label": "WW 汇集井至化粪池西侧进水"
       },
       {
-        "id": "R-114",
+        "id": "R-115",
         "system": "waste",
         "points": [
           [
@@ -10817,7 +10792,7 @@ window.HOUSE_DESIGN={
         "label": "WW 三格过流关系（内部构造未设计）"
       },
       {
-        "id": "R-115",
+        "id": "R-116",
         "system": "waste",
         "points": [
           [
@@ -10850,7 +10825,7 @@ window.HOUSE_DESIGN={
         "label": "WW 后续处理/排放接点待定，不表示可直接外排"
       },
       {
-        "id": "R-116",
+        "id": "R-117",
         "system": "cold",
         "points": [
           [
@@ -10868,7 +10843,7 @@ window.HOUSE_DESIGN={
         "label": "西cold立管：首层/室外连接"
       },
       {
-        "id": "R-117",
+        "id": "R-118",
         "system": "cold",
         "points": [
           [
@@ -10886,7 +10861,7 @@ window.HOUSE_DESIGN={
         "label": "西cold立管：首层/二层连接"
       },
       {
-        "id": "R-118",
+        "id": "R-119",
         "system": "cold",
         "points": [
           [
@@ -10904,7 +10879,7 @@ window.HOUSE_DESIGN={
         "label": "东cold立管：首层/室外连接"
       },
       {
-        "id": "R-119",
+        "id": "R-120",
         "system": "cold",
         "points": [
           [
@@ -10922,7 +10897,7 @@ window.HOUSE_DESIGN={
         "label": "东cold立管：首层/二层连接"
       },
       {
-        "id": "R-120",
+        "id": "R-121",
         "system": "hot",
         "points": [
           [
@@ -10940,7 +10915,7 @@ window.HOUSE_DESIGN={
         "label": "西hot立管：首层/室外连接"
       },
       {
-        "id": "R-121",
+        "id": "R-122",
         "system": "hot",
         "points": [
           [
@@ -10958,7 +10933,7 @@ window.HOUSE_DESIGN={
         "label": "西hot立管：首层/二层连接"
       },
       {
-        "id": "R-122",
+        "id": "R-123",
         "system": "hot",
         "points": [
           [
@@ -10976,7 +10951,7 @@ window.HOUSE_DESIGN={
         "label": "东hot立管：首层/室外连接"
       },
       {
-        "id": "R-123",
+        "id": "R-124",
         "system": "hot",
         "points": [
           [
@@ -10994,7 +10969,7 @@ window.HOUSE_DESIGN={
         "label": "东hot立管：首层/二层连接"
       },
       {
-        "id": "R-124",
+        "id": "R-125",
         "system": "waste",
         "points": [
           [
@@ -11012,7 +10987,7 @@ window.HOUSE_DESIGN={
         "label": "西waste立管：首层/室外连接"
       },
       {
-        "id": "R-125",
+        "id": "R-126",
         "system": "waste",
         "points": [
           [
@@ -11030,7 +11005,7 @@ window.HOUSE_DESIGN={
         "label": "西waste立管：首层/二层连接"
       },
       {
-        "id": "R-126",
+        "id": "R-127",
         "system": "waste",
         "points": [
           [
@@ -11048,7 +11023,7 @@ window.HOUSE_DESIGN={
         "label": "东waste立管：首层/室外连接"
       },
       {
-        "id": "R-127",
+        "id": "R-128",
         "system": "waste",
         "points": [
           [
@@ -11066,27 +11041,27 @@ window.HOUSE_DESIGN={
         "label": "东waste立管：首层/二层连接"
       },
       {
-        "id": "R-128",
+        "id": "R-129",
         "system": "cold",
         "points": [
           [
             14.45,
-            3.39,
+            3.44,
             0.45
           ],
           [
             14.45,
-            3.39,
+            3.44,
             1.35
           ],
           [
             10.84,
-            3.39,
+            3.44,
             1.35
           ],
           [
             10.84,
-            3.39,
+            3.44,
             0.95
           ]
         ],
@@ -11094,27 +11069,27 @@ window.HOUSE_DESIGN={
         "label": "cold · 水槽"
       },
       {
-        "id": "R-129",
+        "id": "R-130",
         "system": "hot",
         "points": [
           [
             14.48,
-            3.39,
+            3.44,
             0.6
           ],
           [
             14.48,
-            3.39,
+            3.44,
             1.45
           ],
           [
             10.84,
-            3.39,
+            3.44,
             1.45
           ],
           [
             10.84,
-            3.39,
+            3.44,
             1.03
           ]
         ],
@@ -11122,33 +11097,33 @@ window.HOUSE_DESIGN={
         "label": "hot · 水槽"
       },
       {
-        "id": "R-130",
+        "id": "R-131",
         "system": "waste",
         "points": [
           [
             10.84,
-            3.39,
+            3.44,
             0.8
           ],
           [
             10.84,
-            3.39,
+            3.44,
             0.15
           ],
           [
             11.9,
-            3.39,
+            3.44,
             0.1341
           ],
           [
             14.5,
-            3.39,
+            3.44,
             0.0951
           ],
           [
             14.5,
             25.1,
-            -0.2306
+            -0.2298
           ]
         ],
         "floor": "front",
@@ -11157,13 +11132,13 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-131",
+        "id": "R-132",
         "system": "waste",
         "points": [
           [
             14.5,
             25.1,
-            -0.2306
+            -0.2298
           ],
           [
             14.5,
@@ -11185,7 +11160,7 @@ window.HOUSE_DESIGN={
         "label": "厨房排水井接入"
       },
       {
-        "id": "R-132",
+        "id": "R-133",
         "system": "cold",
         "points": [
           [
@@ -11213,7 +11188,7 @@ window.HOUSE_DESIGN={
         "label": "cold · 洗碗机预留600"
       },
       {
-        "id": "R-133",
+        "id": "R-134",
         "system": "waste",
         "points": [
           [
@@ -11248,7 +11223,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-134",
+        "id": "R-135",
         "system": "waste",
         "points": [
           [
@@ -11276,75 +11251,7 @@ window.HOUSE_DESIGN={
         "label": "厨房排水井接入"
       },
       {
-        "id": "R-135",
-        "system": "cold",
-        "points": [
-          [
-            0.42,
-            23.92,
-            1.35
-          ],
-          [
-            0.42,
-            24.72,
-            1.35
-          ],
-          [
-            3.69,
-            24.72,
-            1.35
-          ],
-          [
-            3.69,
-            23.75,
-            1.35
-          ],
-          [
-            3.69,
-            23.75,
-            0.95
-          ]
-        ],
-        "floor": "rear1",
-        "label": "cold · 洗衣机"
-      },
-      {
         "id": "R-136",
-        "system": "waste",
-        "points": [
-          [
-            3.69,
-            23.75,
-            0.95
-          ],
-          [
-            3.69,
-            23.75,
-            0.15
-          ],
-          [
-            0.93,
-            23.75,
-            0.1086
-          ],
-          [
-            0.93,
-            23.64,
-            0.107
-          ],
-          [
-            0.15,
-            23.64,
-            0.0953
-          ]
-        ],
-        "floor": "rear1",
-        "label": "WW 洗衣机",
-        "slope_target": 0.015,
-        "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
-      },
-      {
-        "id": "R-137",
         "system": "cold",
         "points": [
           [
@@ -11377,7 +11284,7 @@ window.HOUSE_DESIGN={
         "label": "cold · 淋浴区"
       },
       {
-        "id": "R-138",
+        "id": "R-137",
         "system": "hot",
         "points": [
           [
@@ -11410,7 +11317,7 @@ window.HOUSE_DESIGN={
         "label": "hot · 淋浴区"
       },
       {
-        "id": "R-139",
+        "id": "R-138",
         "system": "waste",
         "points": [
           [
@@ -11445,7 +11352,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-140",
+        "id": "R-139",
         "system": "cold",
         "points": [
           [
@@ -11478,7 +11385,7 @@ window.HOUSE_DESIGN={
         "label": "cold · 坐便器"
       },
       {
-        "id": "R-141",
+        "id": "R-140",
         "system": "waste",
         "points": [
           [
@@ -11513,7 +11420,287 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
+        "id": "R-141",
+        "system": "cold",
+        "points": [
+          [
+            14.45,
+            23.92,
+            1.35
+          ],
+          [
+            14.45,
+            24.72,
+            1.35
+          ],
+          [
+            14.45,
+            23.66,
+            1.35
+          ],
+          [
+            12.425,
+            23.66,
+            1.35
+          ],
+          [
+            12.425,
+            23.66,
+            1.45
+          ]
+        ],
+        "floor": "rear1",
+        "label": "cold · 北侧淋浴区"
+      },
+      {
         "id": "R-142",
+        "system": "hot",
+        "points": [
+          [
+            14.48,
+            23.78,
+            1.45
+          ],
+          [
+            14.48,
+            24.58,
+            1.45
+          ],
+          [
+            14.45,
+            24.58,
+            1.45
+          ],
+          [
+            14.45,
+            23.66,
+            1.45
+          ],
+          [
+            12.425,
+            23.66,
+            1.45
+          ],
+          [
+            12.425,
+            23.66,
+            1.53
+          ]
+        ],
+        "floor": "rear1",
+        "label": "hot · 北侧淋浴区"
+      },
+      {
+        "id": "R-143",
+        "system": "waste",
+        "points": [
+          [
+            12.425,
+            23.66,
+            0.318
+          ],
+          [
+            12.425,
+            23.66,
+            0.15
+          ],
+          [
+            14.05,
+            23.66,
+            0.1256
+          ],
+          [
+            14.05,
+            23.64,
+            0.1253
+          ],
+          [
+            14.42,
+            23.64,
+            0.1198
+          ]
+        ],
+        "floor": "rear1",
+        "label": "WW 北侧淋浴区",
+        "slope_target": 0.015,
+        "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
+      },
+      {
+        "id": "R-144",
+        "system": "cold",
+        "points": [
+          [
+            14.45,
+            23.92,
+            1.35
+          ],
+          [
+            14.45,
+            24.72,
+            1.35
+          ],
+          [
+            14.45,
+            23.01,
+            1.35
+          ],
+          [
+            13.71,
+            23.01,
+            1.35
+          ],
+          [
+            13.71,
+            23.01,
+            0.85
+          ]
+        ],
+        "floor": "rear1",
+        "label": "cold · 坐便器"
+      },
+      {
+        "id": "R-145",
+        "system": "waste",
+        "points": [
+          [
+            13.71,
+            23.01,
+            0.38
+          ],
+          [
+            13.71,
+            23.01,
+            0.15
+          ],
+          [
+            14.05,
+            23.01,
+            0.1449
+          ],
+          [
+            14.05,
+            23.64,
+            0.1355
+          ],
+          [
+            14.42,
+            23.64,
+            0.1299
+          ]
+        ],
+        "floor": "rear1",
+        "label": "WW 坐便器",
+        "slope_target": 0.015,
+        "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
+      },
+      {
+        "id": "R-146",
+        "system": "cold",
+        "points": [
+          [
+            14.45,
+            23.92,
+            1.35
+          ],
+          [
+            14.45,
+            24.72,
+            1.35
+          ],
+          [
+            14.45,
+            22.17,
+            1.35
+          ],
+          [
+            12.95,
+            22.17,
+            1.35
+          ],
+          [
+            12.95,
+            22.17,
+            1.05
+          ]
+        ],
+        "floor": "rear1",
+        "label": "cold · 南墙 1.2m 宽洗手台"
+      },
+      {
+        "id": "R-147",
+        "system": "hot",
+        "points": [
+          [
+            14.48,
+            23.78,
+            1.45
+          ],
+          [
+            14.48,
+            24.58,
+            1.45
+          ],
+          [
+            14.45,
+            24.58,
+            1.45
+          ],
+          [
+            14.45,
+            22.17,
+            1.45
+          ],
+          [
+            12.95,
+            22.17,
+            1.45
+          ],
+          [
+            12.95,
+            22.17,
+            1.13
+          ]
+        ],
+        "floor": "rear1",
+        "label": "hot · 南墙 1.2m 宽洗手台"
+      },
+      {
+        "id": "R-148",
+        "system": "waste",
+        "points": [
+          [
+            12.95,
+            22.17,
+            0.8
+          ],
+          [
+            12.95,
+            22.17,
+            0.15
+          ],
+          [
+            14.05,
+            22.17,
+            0.1335
+          ],
+          [
+            14.05,
+            23.64,
+            0.1114
+          ],
+          [
+            14.42,
+            23.64,
+            0.1059
+          ]
+        ],
+        "floor": "rear1",
+        "label": "WW 南墙 1.2m 宽洗手台",
+        "slope_target": 0.015,
+        "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
+      },
+      {
+        "id": "R-149",
         "system": "cold",
         "points": [
           [
@@ -11528,25 +11715,25 @@ window.HOUSE_DESIGN={
           ],
           [
             0.93,
-            22.05,
+            23.84,
             1.35
           ],
           [
-            1.145,
-            22.05,
+            3.46,
+            23.84,
             1.35
           ],
           [
-            1.145,
-            22.05,
+            3.46,
+            23.84,
             1.05
           ]
         ],
         "floor": "rear1",
-        "label": "cold · 洗手台"
+        "label": "cold · 干区外置洗手台"
       },
       {
-        "id": "R-143",
+        "id": "R-150",
         "system": "hot",
         "points": [
           [
@@ -11561,340 +11748,60 @@ window.HOUSE_DESIGN={
           ],
           [
             0.93,
-            22.05,
+            23.84,
             1.45
           ],
           [
-            1.145,
-            22.05,
+            3.46,
+            23.84,
             1.45
           ],
           [
-            1.145,
-            22.05,
+            3.46,
+            23.84,
             1.13
           ]
         ],
         "floor": "rear1",
-        "label": "hot · 洗手台"
+        "label": "hot · 干区外置洗手台"
       },
       {
-        "id": "R-144",
+        "id": "R-151",
         "system": "waste",
         "points": [
           [
-            1.145,
-            22.05,
+            3.46,
+            23.84,
             0.8
           ],
           [
-            1.145,
-            22.05,
+            3.46,
+            23.84,
             0.15
           ],
           [
             0.93,
-            22.05,
-            0.1468
+            23.84,
+            0.112
           ],
           [
             0.93,
             23.64,
-            0.1229
+            0.1091
           ],
           [
             0.15,
             23.64,
-            0.1112
+            0.0974
           ]
         ],
         "floor": "rear1",
-        "label": "WW 洗手台",
+        "label": "WW 干区外置洗手台",
         "slope_target": 0.015,
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
-      },
-      {
-        "id": "R-145",
-        "system": "cold",
-        "points": [
-          [
-            14.45,
-            23.92,
-            1.35
-          ],
-          [
-            14.45,
-            24.72,
-            1.35
-          ],
-          [
-            14.45,
-            23.63,
-            1.35
-          ],
-          [
-            12.475,
-            23.63,
-            1.35
-          ],
-          [
-            12.475,
-            23.63,
-            1.45
-          ]
-        ],
-        "floor": "rear1",
-        "label": "cold · 北侧淋浴区"
-      },
-      {
-        "id": "R-146",
-        "system": "hot",
-        "points": [
-          [
-            14.48,
-            23.78,
-            1.45
-          ],
-          [
-            14.48,
-            24.58,
-            1.45
-          ],
-          [
-            14.45,
-            24.58,
-            1.45
-          ],
-          [
-            14.45,
-            23.63,
-            1.45
-          ],
-          [
-            12.475,
-            23.63,
-            1.45
-          ],
-          [
-            12.475,
-            23.63,
-            1.53
-          ]
-        ],
-        "floor": "rear1",
-        "label": "hot · 北侧淋浴区"
-      },
-      {
-        "id": "R-147",
-        "system": "waste",
-        "points": [
-          [
-            12.475,
-            23.63,
-            0.318
-          ],
-          [
-            12.475,
-            23.63,
-            0.15
-          ],
-          [
-            14.05,
-            23.63,
-            0.1264
-          ],
-          [
-            14.05,
-            23.64,
-            0.1262
-          ],
-          [
-            14.42,
-            23.64,
-            0.1207
-          ]
-        ],
-        "floor": "rear1",
-        "label": "WW 北侧淋浴区",
-        "slope_target": 0.015,
-        "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
-      },
-      {
-        "id": "R-148",
-        "system": "cold",
-        "points": [
-          [
-            14.45,
-            23.92,
-            1.35
-          ],
-          [
-            14.45,
-            24.72,
-            1.35
-          ],
-          [
-            14.45,
-            22.95,
-            1.35
-          ],
-          [
-            13.665,
-            22.95,
-            1.35
-          ],
-          [
-            13.665,
-            22.95,
-            0.85
-          ]
-        ],
-        "floor": "rear1",
-        "label": "cold · 坐便器"
-      },
-      {
-        "id": "R-149",
-        "system": "waste",
-        "points": [
-          [
-            13.665,
-            22.95,
-            0.38
-          ],
-          [
-            13.665,
-            22.95,
-            0.15
-          ],
-          [
-            14.05,
-            22.95,
-            0.1442
-          ],
-          [
-            14.05,
-            23.64,
-            0.1339
-          ],
-          [
-            14.42,
-            23.64,
-            0.1283
-          ]
-        ],
-        "floor": "rear1",
-        "label": "WW 坐便器",
-        "slope_target": 0.015,
-        "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
-      },
-      {
-        "id": "R-150",
-        "system": "cold",
-        "points": [
-          [
-            14.45,
-            23.92,
-            1.35
-          ],
-          [
-            14.45,
-            24.72,
-            1.35
-          ],
-          [
-            14.45,
-            22.33,
-            1.35
-          ],
-          [
-            13.785,
-            22.33,
-            1.35
-          ],
-          [
-            13.785,
-            22.33,
-            1.05
-          ]
-        ],
-        "floor": "rear1",
-        "label": "cold · 洗手台"
-      },
-      {
-        "id": "R-151",
-        "system": "hot",
-        "points": [
-          [
-            14.48,
-            23.78,
-            1.45
-          ],
-          [
-            14.48,
-            24.58,
-            1.45
-          ],
-          [
-            14.45,
-            24.58,
-            1.45
-          ],
-          [
-            14.45,
-            22.33,
-            1.45
-          ],
-          [
-            13.785,
-            22.33,
-            1.45
-          ],
-          [
-            13.785,
-            22.33,
-            1.13
-          ]
-        ],
-        "floor": "rear1",
-        "label": "hot · 洗手台"
       },
       {
         "id": "R-152",
-        "system": "waste",
-        "points": [
-          [
-            13.785,
-            22.33,
-            0.8
-          ],
-          [
-            13.785,
-            22.33,
-            0.15
-          ],
-          [
-            14.05,
-            22.33,
-            0.146
-          ],
-          [
-            14.05,
-            23.64,
-            0.1264
-          ],
-          [
-            14.42,
-            23.64,
-            0.1208
-          ]
-        ],
-        "floor": "rear1",
-        "label": "WW 洗手台",
-        "slope_target": 0.015,
-        "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
-      },
-      {
-        "id": "R-153",
         "system": "cold",
         "points": [
           [
@@ -11927,7 +11834,7 @@ window.HOUSE_DESIGN={
         "label": "cold · 淋浴区"
       },
       {
-        "id": "R-154",
+        "id": "R-153",
         "system": "hot",
         "points": [
           [
@@ -11960,7 +11867,7 @@ window.HOUSE_DESIGN={
         "label": "hot · 淋浴区"
       },
       {
-        "id": "R-155",
+        "id": "R-154",
         "system": "waste",
         "points": [
           [
@@ -11995,7 +11902,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-156",
+        "id": "R-155",
         "system": "cold",
         "points": [
           [
@@ -12028,7 +11935,7 @@ window.HOUSE_DESIGN={
         "label": "cold · 坐便器"
       },
       {
-        "id": "R-157",
+        "id": "R-156",
         "system": "waste",
         "points": [
           [
@@ -12063,7 +11970,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-158",
+        "id": "R-157",
         "system": "cold",
         "points": [
           [
@@ -12096,7 +12003,7 @@ window.HOUSE_DESIGN={
         "label": "cold · 洗手台"
       },
       {
-        "id": "R-159",
+        "id": "R-158",
         "system": "hot",
         "points": [
           [
@@ -12129,7 +12036,7 @@ window.HOUSE_DESIGN={
         "label": "hot · 洗手台"
       },
       {
-        "id": "R-160",
+        "id": "R-159",
         "system": "waste",
         "points": [
           [
@@ -12164,7 +12071,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-161",
+        "id": "R-160",
         "system": "cold",
         "points": [
           [
@@ -12179,17 +12086,17 @@ window.HOUSE_DESIGN={
           ],
           [
             14.45,
-            23.63,
+            23.66,
             4.65
           ],
           [
-            12.475,
-            23.63,
+            12.425,
+            23.66,
             4.65
           ],
           [
-            12.475,
-            23.63,
+            12.425,
+            23.66,
             4.75
           ]
         ],
@@ -12197,7 +12104,7 @@ window.HOUSE_DESIGN={
         "label": "cold · 北侧淋浴区"
       },
       {
-        "id": "R-162",
+        "id": "R-161",
         "system": "hot",
         "points": [
           [
@@ -12217,17 +12124,17 @@ window.HOUSE_DESIGN={
           ],
           [
             14.45,
-            23.63,
+            23.66,
             4.75
           ],
           [
-            12.475,
-            23.63,
+            12.425,
+            23.66,
             4.75
           ],
           [
-            12.475,
-            23.63,
+            12.425,
+            23.66,
             4.83
           ]
         ],
@@ -12235,33 +12142,33 @@ window.HOUSE_DESIGN={
         "label": "hot · 北侧淋浴区"
       },
       {
-        "id": "R-163",
+        "id": "R-162",
         "system": "waste",
         "points": [
           [
-            12.475,
-            23.63,
+            12.425,
+            23.66,
             3.618
           ],
           [
-            12.475,
-            23.63,
+            12.425,
+            23.66,
             3.33
           ],
           [
             14.05,
-            23.63,
-            3.3064
+            23.66,
+            3.3056
           ],
           [
             14.05,
             23.64,
-            3.3062
+            3.3053
           ],
           [
             14.42,
             23.64,
-            3.3007
+            3.2998
           ]
         ],
         "floor": "rear2",
@@ -12270,7 +12177,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-164",
+        "id": "R-163",
         "system": "cold",
         "points": [
           [
@@ -12285,17 +12192,17 @@ window.HOUSE_DESIGN={
           ],
           [
             14.45,
-            22.95,
+            23.01,
             4.65
           ],
           [
-            13.665,
-            22.95,
+            13.71,
+            23.01,
             4.65
           ],
           [
-            13.665,
-            22.95,
+            13.71,
+            23.01,
             4.15
           ]
         ],
@@ -12303,33 +12210,33 @@ window.HOUSE_DESIGN={
         "label": "cold · 坐便器"
       },
       {
-        "id": "R-165",
+        "id": "R-164",
         "system": "waste",
         "points": [
           [
-            13.665,
-            22.95,
+            13.71,
+            23.01,
             3.68
           ],
           [
-            13.665,
-            22.95,
+            13.71,
+            23.01,
             3.33
           ],
           [
             14.05,
-            22.95,
-            3.3242
+            23.01,
+            3.3249
           ],
           [
             14.05,
             23.64,
-            3.3139
+            3.3154
           ],
           [
             14.42,
             23.64,
-            3.3083
+            3.3099
           ]
         ],
         "floor": "rear2",
@@ -12338,7 +12245,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-166",
+        "id": "R-165",
         "system": "cold",
         "points": [
           [
@@ -12353,25 +12260,25 @@ window.HOUSE_DESIGN={
           ],
           [
             14.45,
-            22.33,
+            22.17,
             4.65
           ],
           [
-            13.785,
-            22.33,
+            12.95,
+            22.17,
             4.65
           ],
           [
-            13.785,
-            22.33,
+            12.95,
+            22.17,
             4.35
           ]
         ],
         "floor": "rear2",
-        "label": "cold · 洗手台"
+        "label": "cold · 南墙 1.2m 宽洗手台"
       },
       {
-        "id": "R-167",
+        "id": "R-166",
         "system": "hot",
         "points": [
           [
@@ -12391,60 +12298,60 @@ window.HOUSE_DESIGN={
           ],
           [
             14.45,
-            22.33,
+            22.17,
             4.75
           ],
           [
-            13.785,
-            22.33,
+            12.95,
+            22.17,
             4.75
           ],
           [
-            13.785,
-            22.33,
+            12.95,
+            22.17,
             4.43
           ]
         ],
         "floor": "rear2",
-        "label": "hot · 洗手台"
+        "label": "hot · 南墙 1.2m 宽洗手台"
       },
       {
-        "id": "R-168",
+        "id": "R-167",
         "system": "waste",
         "points": [
           [
-            13.785,
-            22.33,
+            12.95,
+            22.17,
             4.1
           ],
           [
-            13.785,
-            22.33,
+            12.95,
+            22.17,
             3.33
           ],
           [
             14.05,
-            22.33,
-            3.326
+            22.17,
+            3.3135
           ],
           [
             14.05,
             23.64,
-            3.3064
+            3.2914
           ],
           [
             14.42,
             23.64,
-            3.3008
+            3.2859
           ]
         ],
         "floor": "rear2",
-        "label": "WW 洗手台",
+        "label": "WW 南墙 1.2m 宽洗手台",
         "slope_target": 0.015,
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-169",
+        "id": "R-168",
         "system": "waste",
         "points": [
           [
@@ -12474,7 +12381,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-170",
+        "id": "R-169",
         "system": "waste",
         "points": [
           [
@@ -12504,7 +12411,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-171",
+        "id": "R-170",
         "system": "waste",
         "points": [
           [
@@ -12534,7 +12441,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-172",
+        "id": "R-171",
         "system": "waste",
         "points": [
           [
@@ -12564,7 +12471,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-173",
+        "id": "R-172",
         "system": "waste",
         "points": [
           [
@@ -12594,7 +12501,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-174",
+        "id": "R-173",
         "system": "waste",
         "points": [
           [
@@ -12624,7 +12531,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-175",
+        "id": "R-174",
         "system": "waste",
         "points": [
           [
@@ -12654,7 +12561,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-176",
+        "id": "R-175",
         "system": "waste",
         "points": [
           [
@@ -12684,7 +12591,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-177",
+        "id": "R-176",
         "system": "cold",
         "points": [
           [
@@ -12717,7 +12624,7 @@ window.HOUSE_DESIGN={
         "label": "主洗衣机冷水支管"
       },
       {
-        "id": "R-178",
+        "id": "R-177",
         "system": "waste",
         "points": [
           [
@@ -12755,7 +12662,7 @@ window.HOUSE_DESIGN={
         "label": "主洗衣机接西侧污废水井"
       },
       {
-        "id": "R-179",
+        "id": "R-178",
         "system": "electric",
         "points": [
           [
@@ -12804,7 +12711,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-W1"
       },
       {
-        "id": "R-180",
+        "id": "R-179",
         "system": "waste",
         "points": [
           [
@@ -12842,7 +12749,7 @@ window.HOUSE_DESIGN={
         "label": "叠放烘干机接西侧污废水井"
       },
       {
-        "id": "R-181",
+        "id": "R-180",
         "system": "electric",
         "points": [
           [
@@ -12891,7 +12798,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-W2"
       },
       {
-        "id": "R-182",
+        "id": "R-181",
         "system": "cold",
         "points": [
           [
@@ -12924,7 +12831,7 @@ window.HOUSE_DESIGN={
         "label": "分区洗衣机冷水支管"
       },
       {
-        "id": "R-183",
+        "id": "R-182",
         "system": "waste",
         "points": [
           [
@@ -12962,7 +12869,7 @@ window.HOUSE_DESIGN={
         "label": "分区洗衣机接西侧污废水井"
       },
       {
-        "id": "R-184",
+        "id": "R-183",
         "system": "electric",
         "points": [
           [
@@ -13011,7 +12918,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-W3"
       },
       {
-        "id": "R-185",
+        "id": "R-184",
         "system": "cold",
         "points": [
           [
@@ -13039,7 +12946,7 @@ window.HOUSE_DESIGN={
         "label": "院内洗衣池冷水支管"
       },
       {
-        "id": "R-186",
+        "id": "R-185",
         "system": "waste",
         "points": [
           [
@@ -13077,7 +12984,7 @@ window.HOUSE_DESIGN={
         "label": "院内洗衣池接西侧污废水井"
       },
       {
-        "id": "R-187",
+        "id": "R-186",
         "system": "waste",
         "points": [
           [
@@ -13115,7 +13022,7 @@ window.HOUSE_DESIGN={
         "label": "洗衣区地漏接污废水（非雨水）"
       },
       {
-        "id": "R-188",
+        "id": "R-187",
         "system": "cold",
         "points": [
           [
@@ -13148,7 +13055,7 @@ window.HOUSE_DESIGN={
         "label": "二楼洗衣池冷水支管"
       },
       {
-        "id": "R-189",
+        "id": "R-188",
         "system": "waste",
         "points": [
           [
@@ -13186,7 +13093,7 @@ window.HOUSE_DESIGN={
         "label": "二楼洗衣池接西侧污废水井"
       },
       {
-        "id": "R-190",
+        "id": "R-189",
         "system": "waste",
         "points": [
           [
@@ -13224,7 +13131,7 @@ window.HOUSE_DESIGN={
         "label": "洗衣区地漏接污废水（非雨水）"
       },
       {
-        "id": "R-191",
+        "id": "R-190",
         "system": "electric",
         "points": [
           [
@@ -13264,7 +13171,7 @@ window.HOUSE_DESIGN={
         "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
       },
       {
-        "id": "R-192",
+        "id": "R-191",
         "system": "cold",
         "points": [
           [
@@ -13302,7 +13209,7 @@ window.HOUSE_DESIGN={
         "label": "二楼洗衣冷水沿外墙及过厅吊顶至凹位"
       },
       {
-        "id": "R-193",
+        "id": "R-192",
         "system": "waste",
         "points": [
           [
@@ -13333,7 +13240,7 @@ window.HOUSE_DESIGN={
         "applianceId": "upper-combo"
       },
       {
-        "id": "R-194",
+        "id": "R-193",
         "system": "waste",
         "points": [
           [
@@ -13351,7 +13258,7 @@ window.HOUSE_DESIGN={
         "label": "二楼洗衣专用立管沿西外墙（可检修）"
       },
       {
-        "id": "R-195",
+        "id": "R-194",
         "system": "waste",
         "points": [
           [
@@ -13379,7 +13286,7 @@ window.HOUSE_DESIGN={
         "label": "二楼洗衣立管沿西侧埋地接检查井"
       },
       {
-        "id": "R-196",
+        "id": "R-195",
         "system": "waste",
         "points": [
           [
@@ -13409,7 +13316,7 @@ window.HOUSE_DESIGN={
         "installation": "楼板下可检修排水；预留套管，禁止凿梁穿柱"
       },
       {
-        "id": "R-197",
+        "id": "R-196",
         "system": "waste",
         "points": [
           [
@@ -13427,7 +13334,7 @@ window.HOUSE_DESIGN={
         "label": "洗衣立管通气至屋面以上，终端避开门窗待深化"
       },
       {
-        "id": "R-198",
+        "id": "R-197",
         "system": "electric",
         "points": [
           [
@@ -13476,7 +13383,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-EXT-L"
       },
       {
-        "id": "R-199",
+        "id": "R-198",
         "system": "electric",
         "points": [
           [
@@ -13525,7 +13432,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-D1"
       },
       {
-        "id": "R-200",
+        "id": "R-199",
         "system": "electric",
         "points": [
           [
@@ -13554,7 +13461,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-D1"
       },
       {
-        "id": "R-201",
+        "id": "R-200",
         "system": "rain",
         "points": [
           [
@@ -13582,7 +13489,7 @@ window.HOUSE_DESIGN={
         "label": "RW 西侧雨水收集"
       },
       {
-        "id": "R-202",
+        "id": "R-201",
         "system": "rain",
         "points": [
           [
@@ -13605,7 +13512,7 @@ window.HOUSE_DESIGN={
         "label": "RW 东侧雨水收集"
       },
       {
-        "id": "R-203",
+        "id": "R-202",
         "system": "rain",
         "points": [
           [
@@ -13633,7 +13540,7 @@ window.HOUSE_DESIGN={
         "label": "RW 梯间屋面独立接雨水干管"
       },
       {
-        "id": "R-204",
+        "id": "R-203",
         "system": "rain",
         "points": [
           [
@@ -13661,7 +13568,7 @@ window.HOUSE_DESIGN={
         "label": "RW 避雨门厅屋面接独立雨水干管"
       },
       {
-        "id": "R-205",
+        "id": "R-204",
         "system": "rain",
         "points": [
           [
@@ -13694,7 +13601,7 @@ window.HOUSE_DESIGN={
         "label": "RW 二层东侧雨廊接独立雨水干管"
       },
       {
-        "id": "R-206",
+        "id": "R-205",
         "system": "rain",
         "points": [
           [
@@ -13712,7 +13619,7 @@ window.HOUSE_DESIGN={
         "label": "RW 雨水立管（独立于污废水）"
       },
       {
-        "id": "R-207",
+        "id": "R-206",
         "system": "rain",
         "points": [
           [
@@ -13740,7 +13647,7 @@ window.HOUSE_DESIGN={
         "label": "RW 雨水立管（独立于污废水）"
       },
       {
-        "id": "R-208",
+        "id": "R-207",
         "system": "rain",
         "points": [
           [
@@ -13758,7 +13665,7 @@ window.HOUSE_DESIGN={
         "label": "RW 雨水立管（独立于污废水）"
       },
       {
-        "id": "R-209",
+        "id": "R-208",
         "system": "rain",
         "points": [
           [
@@ -13781,7 +13688,7 @@ window.HOUSE_DESIGN={
         "label": "RW 雨水立管（独立于污废水）"
       },
       {
-        "id": "R-210",
+        "id": "R-209",
         "system": "rain",
         "points": [
           [
@@ -13814,7 +13721,7 @@ window.HOUSE_DESIGN={
         "label": "亭子雨水接西侧雨水收集"
       },
       {
-        "id": "R-211",
+        "id": "R-210",
         "system": "waste",
         "points": [
           [
@@ -13824,6 +13731,24 @@ window.HOUSE_DESIGN={
           ],
           [
             0.15,
+            23.64,
+            10.6
+          ]
+        ],
+        "floor": "rear2",
+        "label": "污水立管通气延伸，终端位置待深化"
+      },
+      {
+        "id": "R-211",
+        "system": "waste",
+        "points": [
+          [
+            14.42,
+            23.64,
+            3.72
+          ],
+          [
+            14.42,
             23.64,
             10.6
           ]
@@ -13833,24 +13758,6 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "R-212",
-        "system": "waste",
-        "points": [
-          [
-            14.42,
-            23.64,
-            3.72
-          ],
-          [
-            14.42,
-            23.64,
-            10.6
-          ]
-        ],
-        "floor": "rear2",
-        "label": "污水立管通气延伸，终端位置待深化"
-      },
-      {
-        "id": "R-213",
         "system": "waste",
         "points": [
           [
@@ -13873,7 +13780,7 @@ window.HOUSE_DESIGN={
         "label": "化粪池独立通气位置示意"
       },
       {
-        "id": "R-214",
+        "id": "R-213",
         "system": "rain",
         "points": [
           [
@@ -13901,7 +13808,7 @@ window.HOUSE_DESIGN={
         "label": "RW 东套卫屋面独立雨水"
       },
       {
-        "id": "R-215",
+        "id": "R-214",
         "system": "rain",
         "points": [
           [
@@ -13934,7 +13841,7 @@ window.HOUSE_DESIGN={
         "label": "RW 中庭玻璃顶雨水及清水冲洗排水"
       },
       {
-        "id": "R-216",
+        "id": "R-215",
         "system": "cold",
         "points": [
           [
@@ -13962,7 +13869,238 @@ window.HOUSE_DESIGN={
         "label": "CW 亭内水池冷水支管接露台水枪接口"
       },
       {
+        "id": "R-216",
+        "system": "electric",
+        "points": [
+          [
+            7.62,
+            1.65,
+            1.7
+          ],
+          [
+            7.62,
+            0.5,
+            2.85
+          ],
+          [
+            10.95,
+            0.5,
+            2.85
+          ],
+          [
+            10.95,
+            0.5,
+            -0.25
+          ],
+          [
+            10.95,
+            -4.2,
+            -0.25
+          ],
+          [
+            10.95,
+            -4.2,
+            1.3
+          ]
+        ],
+        "floor": "site",
+        "label": "DB0 → 前场车位充电桩预埋管路",
+        "circuit": "DB0-EV1"
+      },
+      {
         "id": "R-217",
+        "system": "electric",
+        "points": [
+          [
+            7.62,
+            16.1,
+            1.7
+          ],
+          [
+            7.62,
+            16.1,
+            6.8
+          ]
+        ],
+        "floor": "rear2",
+        "label": "DB1 → 阁楼屋顶光伏/空气能预留竖井",
+        "circuit": "DB1-PV1"
+      },
+      {
+        "id": "R-218",
+        "system": "electric",
+        "points": [
+          [
+            7.62,
+            16.1,
+            1.7
+          ],
+          [
+            7.62,
+            16.1,
+            3.41
+          ],
+          [
+            0.82,
+            16.1,
+            3.41
+          ],
+          [
+            0.82,
+            8.65,
+            3.41
+          ],
+          [
+            0.82,
+            8.65,
+            1.35
+          ]
+        ],
+        "floor": "rear1",
+        "label": "EX-W 西连廊洗衣区湿度感应排风/除湿插座",
+        "circuit": "DB1-S",
+        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
+      },
+      {
+        "id": "R-219",
+        "system": "electric",
+        "points": [
+          [
+            7.62,
+            16.1,
+            1.7
+          ],
+          [
+            7.62,
+            16.1,
+            3.41
+          ],
+          [
+            11.12,
+            16.1,
+            3.41
+          ],
+          [
+            11.12,
+            19.25,
+            3.41
+          ],
+          [
+            11.12,
+            19.25,
+            0.95
+          ]
+        ],
+        "floor": "rear1",
+        "label": "SOS-1 老人床头紧急呼叫按钮预留",
+        "circuit": "DB1-L",
+        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
+      },
+      {
+        "id": "R-220",
+        "system": "electric",
+        "points": [
+          [
+            7.62,
+            16.1,
+            1.7
+          ],
+          [
+            7.62,
+            16.1,
+            3.41
+          ],
+          [
+            14.06,
+            16.1,
+            3.41
+          ],
+          [
+            14.06,
+            22.85,
+            3.41
+          ],
+          [
+            14.06,
+            22.85,
+            0.72
+          ]
+        ],
+        "floor": "rear1",
+        "label": "SOS-2 老人套卫坐便旁紧急呼叫预留",
+        "circuit": "DB1-L",
+        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
+      },
+      {
+        "id": "R-221",
+        "system": "electric",
+        "points": [
+          [
+            7.6,
+            18.6,
+            5.0
+          ],
+          [
+            7.6,
+            18.6,
+            6.71
+          ],
+          [
+            7.6,
+            16.1,
+            6.71
+          ],
+          [
+            10.25,
+            16.1,
+            6.71
+          ],
+          [
+            10.25,
+            10.5,
+            6.71
+          ],
+          [
+            10.25,
+            10.5,
+            4.1
+          ]
+        ],
+        "floor": "rear2",
+        "label": "SHADE 中庭室外遮阳与低位防蚊拔风百叶电源",
+        "circuit": "DB2-A06",
+        "installation": "吊顶检修层穿管敷设，末端沿墙垂直下引"
+      },
+      {
+        "id": "R-222",
+        "system": "cold",
+        "points": [
+          [
+            13.4,
+            0.22,
+            0.45
+          ],
+          [
+            10.92,
+            0.22,
+            0.45
+          ],
+          [
+            10.92,
+            -2.2,
+            0.45
+          ],
+          [
+            10.92,
+            -2.2,
+            0.65
+          ]
+        ],
+        "floor": "site",
+        "label": "CW 室外洗车与农具防冻冲洗支管"
+      },
+      {
+        "id": "R-223",
         "system": "rain",
         "points": [
           [
@@ -14375,7 +14513,7 @@ window.HOUSE_DESIGN={
         "system": "electric",
         "point": [
           11.12,
-          2.72,
+          2.38,
           2.35
         ],
         "floor": "front",
@@ -14414,7 +14552,7 @@ window.HOUSE_DESIGN={
         "id": "D-033",
         "system": "electric",
         "point": [
-          8.65,
+          8.95,
           6.32,
           1.65
         ],
@@ -14427,12 +14565,12 @@ window.HOUSE_DESIGN={
         "id": "D-034",
         "system": "electric",
         "point": [
-          8.6,
-          0.86,
+          9.88,
+          6.32,
           1.5
         ],
         "floor": "front",
-        "label": "K7 电饼铛电源",
+        "label": "K8 电饭煲电源",
         "type": "equipment",
         "circuit": "DB0-A07"
       },
@@ -14440,12 +14578,12 @@ window.HOUSE_DESIGN={
         "id": "D-035",
         "system": "electric",
         "point": [
-          10.7,
-          0.86,
+          10.42,
+          6.32,
           1.5
         ],
         "floor": "front",
-        "label": "K8 电饭煲电源",
+        "label": "K7 电饼铛电源",
         "type": "equipment",
         "circuit": "DB0-A08"
       },
@@ -14497,7 +14635,7 @@ window.HOUSE_DESIGN={
           2.85
         ],
         "floor": "rear1",
-        "label": "L3 家务 / 公卫前室照明",
+        "label": "L3 干区洗手 / 家务前室照明",
         "type": "light",
         "circuit": "DB1-L"
       },
@@ -14510,7 +14648,7 @@ window.HOUSE_DESIGN={
           0.65
         ],
         "floor": "rear1",
-        "label": "S3 家务 / 公卫前室普通插座",
+        "label": "S3 干区洗手 / 家务前室普通插座",
         "type": "socket",
         "circuit": "DB1-S"
       },
@@ -14661,19 +14799,6 @@ window.HOUSE_DESIGN={
         "id": "D-052",
         "system": "electric",
         "point": [
-          4.04,
-          23.25,
-          1.45
-        ],
-        "floor": "rear1",
-        "label": "W1 洗衣机专用",
-        "type": "equipment",
-        "circuit": "DB1-A01"
-      },
-      {
-        "id": "D-053",
-        "system": "electric",
-        "point": [
           11.12,
           17.65,
           2.0
@@ -14684,7 +14809,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB1-L"
       },
       {
-        "id": "D-054",
+        "id": "D-053",
         "system": "electric",
         "point": [
           11.12,
@@ -14697,7 +14822,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB1-S"
       },
       {
-        "id": "D-055",
+        "id": "D-054",
         "system": "electric",
         "point": [
           2.4,
@@ -14710,7 +14835,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-056",
+        "id": "D-055",
         "system": "electric",
         "point": [
           0.86,
@@ -14723,7 +14848,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-S"
       },
       {
-        "id": "D-057",
+        "id": "D-056",
         "system": "electric",
         "point": [
           1.65,
@@ -14736,7 +14861,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-058",
+        "id": "D-057",
         "system": "electric",
         "point": [
           3.45,
@@ -14749,7 +14874,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-059",
+        "id": "D-058",
         "system": "electric",
         "point": [
           2.86,
@@ -14762,7 +14887,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-S"
       },
       {
-        "id": "D-060",
+        "id": "D-059",
         "system": "electric",
         "point": [
           6.0,
@@ -14775,7 +14900,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-061",
+        "id": "D-060",
         "system": "electric",
         "point": [
           7.64,
@@ -14788,7 +14913,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-S"
       },
       {
-        "id": "D-062",
+        "id": "D-061",
         "system": "electric",
         "point": [
           6.0,
@@ -14801,7 +14926,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-063",
+        "id": "D-062",
         "system": "electric",
         "point": [
           14.04,
@@ -14814,7 +14939,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-064",
+        "id": "D-063",
         "system": "electric",
         "point": [
           9.6,
@@ -14827,7 +14952,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-065",
+        "id": "D-064",
         "system": "electric",
         "point": [
           11.12,
@@ -14840,7 +14965,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-S"
       },
       {
-        "id": "D-066",
+        "id": "D-065",
         "system": "electric",
         "point": [
           9.6,
@@ -14853,7 +14978,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-067",
+        "id": "D-066",
         "system": "electric",
         "point": [
           11.1,
@@ -14866,7 +14991,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-S"
       },
       {
-        "id": "D-068",
+        "id": "D-067",
         "system": "electric",
         "point": [
           12.87,
@@ -14879,7 +15004,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-069",
+        "id": "D-068",
         "system": "electric",
         "point": [
           6.0,
@@ -14892,7 +15017,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-070",
+        "id": "D-069",
         "system": "electric",
         "point": [
           7.64,
@@ -14905,7 +15030,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-S"
       },
       {
-        "id": "D-071",
+        "id": "D-070",
         "system": "electric",
         "point": [
           10.6,
@@ -14918,7 +15043,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-072",
+        "id": "D-071",
         "system": "electric",
         "point": [
           11.1,
@@ -14931,7 +15056,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-S"
       },
       {
-        "id": "D-073",
+        "id": "D-072",
         "system": "electric",
         "point": [
           0.86,
@@ -14944,7 +15069,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-074",
+        "id": "D-073",
         "system": "electric",
         "point": [
           0.86,
@@ -14957,7 +15082,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-S"
       },
       {
-        "id": "D-075",
+        "id": "D-074",
         "system": "electric",
         "point": [
           10.8,
@@ -14970,7 +15095,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-076",
+        "id": "D-075",
         "system": "electric",
         "point": [
           10.8,
@@ -14983,7 +15108,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-077",
+        "id": "D-076",
         "system": "electric",
         "point": [
           10.8,
@@ -14996,7 +15121,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-078",
+        "id": "D-077",
         "system": "electric",
         "point": [
           14.1,
@@ -15006,10 +15131,10 @@ window.HOUSE_DESIGN={
         "floor": "rear1",
         "label": "VF 东套卫排风电源预留",
         "type": "equipment",
-        "circuit": "DB1-A02"
+        "circuit": "DB1-A01"
       },
       {
-        "id": "D-079",
+        "id": "D-078",
         "system": "electric",
         "point": [
           14.1,
@@ -15022,7 +15147,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-A01"
       },
       {
-        "id": "D-080",
+        "id": "D-079",
         "system": "electric",
         "point": [
           0.98,
@@ -15035,7 +15160,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-A09"
       },
       {
-        "id": "D-081",
+        "id": "D-080",
         "system": "electric",
         "point": [
           1.0,
@@ -15045,10 +15170,10 @@ window.HOUSE_DESIGN={
         "floor": "rear1",
         "label": "AC-2 空调专用电源预留",
         "type": "equipment",
-        "circuit": "DB1-A03"
+        "circuit": "DB1-A02"
       },
       {
-        "id": "D-082",
+        "id": "D-081",
         "system": "electric",
         "point": [
           10.95,
@@ -15058,10 +15183,10 @@ window.HOUSE_DESIGN={
         "floor": "rear1",
         "label": "AC-3 空调专用电源预留",
         "type": "equipment",
-        "circuit": "DB1-A04"
+        "circuit": "DB1-A03"
       },
       {
-        "id": "D-083",
+        "id": "D-082",
         "system": "electric",
         "point": [
           1.0,
@@ -15074,7 +15199,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-A02"
       },
       {
-        "id": "D-084",
+        "id": "D-083",
         "system": "electric",
         "point": [
           10.95,
@@ -15087,7 +15212,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-A03"
       },
       {
-        "id": "D-085",
+        "id": "D-084",
         "system": "electric",
         "point": [
           7.62,
@@ -15100,7 +15225,33 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-A04"
       },
       {
+        "id": "D-085",
+        "system": "electric",
+        "point": [
+          7.4,
+          23.8,
+          2.75
+        ],
+        "floor": "rear1",
+        "label": "AC-7 空调专用电源预留",
+        "type": "equipment",
+        "circuit": "DB1-A04"
+      },
+      {
         "id": "D-086",
+        "system": "electric",
+        "point": [
+          8.15,
+          2.8,
+          2.75
+        ],
+        "floor": "front",
+        "label": "AC-8 空调专用电源预留",
+        "type": "equipment",
+        "circuit": "DB0-A10"
+      },
+      {
+        "id": "D-087",
         "system": "electric",
         "point": [
           10.795,
@@ -15113,7 +15264,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-L"
       },
       {
-        "id": "D-087",
+        "id": "D-088",
         "system": "electric",
         "point": [
           9.98,
@@ -15126,7 +15277,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-L"
       },
       {
-        "id": "D-088",
+        "id": "D-089",
         "system": "electric",
         "point": [
           6.0,
@@ -15139,24 +15290,11 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-L"
       },
       {
-        "id": "D-089",
-        "system": "electric",
-        "point": [
-          0.9225,
-          22.05,
-          2.18
-        ],
-        "floor": "rear1",
-        "label": "DECO 洗手台镜前灯 预留",
-        "type": "light",
-        "circuit": "DB1-L"
-      },
-      {
         "id": "D-090",
         "system": "electric",
         "point": [
-          13.9975,
-          22.33,
+          12.95,
+          21.934,
           2.18
         ],
         "floor": "rear1",
@@ -15166,6 +15304,19 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-091",
+        "system": "electric",
+        "point": [
+          3.46,
+          24.106,
+          2.18
+        ],
+        "floor": "rear1",
+        "label": "DECO 洗手台镜前灯 预留",
+        "type": "light",
+        "circuit": "DB1-L"
+      },
+      {
+        "id": "D-092",
         "system": "electric",
         "point": [
           11.135,
@@ -15178,7 +15329,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB1-L"
       },
       {
-        "id": "D-092",
+        "id": "D-093",
         "system": "electric",
         "point": [
           11.135,
@@ -15191,7 +15342,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB1-L"
       },
       {
-        "id": "D-093",
+        "id": "D-094",
         "system": "electric",
         "point": [
           6.0,
@@ -15204,7 +15355,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB1-L"
       },
       {
-        "id": "D-094",
+        "id": "D-095",
         "system": "electric",
         "point": [
           6.0,
@@ -15217,7 +15368,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB1-L"
       },
       {
-        "id": "D-095",
+        "id": "D-096",
         "system": "electric",
         "point": [
           11.115,
@@ -15230,7 +15381,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB1-L"
       },
       {
-        "id": "D-096",
+        "id": "D-097",
         "system": "electric",
         "point": [
           7.933,
@@ -15243,7 +15394,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB1-L"
       },
       {
-        "id": "D-097",
+        "id": "D-098",
         "system": "electric",
         "point": [
           11.147,
@@ -15256,11 +15407,11 @@ window.HOUSE_DESIGN={
         "circuit": "DB1-L"
       },
       {
-        "id": "D-098",
+        "id": "D-099",
         "system": "electric",
         "point": [
-          13.585,
-          22.325,
+          12.95,
+          21.965,
           0.677
         ],
         "floor": "rear1",
@@ -15269,7 +15420,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB1-L"
       },
       {
-        "id": "D-099",
+        "id": "D-100",
         "system": "electric",
         "point": [
           5.515,
@@ -15282,7 +15433,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-100",
+        "id": "D-101",
         "system": "electric",
         "point": [
           0.9225,
@@ -15295,11 +15446,11 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-101",
+        "id": "D-102",
         "system": "electric",
         "point": [
-          13.9975,
-          22.33,
+          12.95,
+          21.934,
           5.48
         ],
         "floor": "rear2",
@@ -15308,7 +15459,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-102",
+        "id": "D-103",
         "system": "electric",
         "point": [
           0.865,
@@ -15321,7 +15472,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-103",
+        "id": "D-104",
         "system": "electric",
         "point": [
           0.865,
@@ -15334,7 +15485,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-104",
+        "id": "D-105",
         "system": "electric",
         "point": [
           9.5,
@@ -15347,7 +15498,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-105",
+        "id": "D-106",
         "system": "electric",
         "point": [
           7.955,
@@ -15360,7 +15511,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB2-L"
       },
       {
-        "id": "D-106",
+        "id": "D-107",
         "system": "cold",
         "point": [
           13.4,
@@ -15372,7 +15523,7 @@ window.HOUSE_DESIGN={
         "type": "inlet"
       },
       {
-        "id": "D-107",
+        "id": "D-108",
         "system": "hot",
         "point": [
           4.0,
@@ -15384,7 +15535,7 @@ window.HOUSE_DESIGN={
         "type": "heater"
       },
       {
-        "id": "D-108",
+        "id": "D-109",
         "system": "cold",
         "point": [
           4.0,
@@ -15396,7 +15547,7 @@ window.HOUSE_DESIGN={
         "type": "heater_inlet"
       },
       {
-        "id": "D-109",
+        "id": "D-110",
         "system": "waste",
         "point": [
           0.95,
@@ -15408,7 +15559,7 @@ window.HOUSE_DESIGN={
         "type": "inspection"
       },
       {
-        "id": "D-110",
+        "id": "D-111",
         "system": "waste",
         "point": [
           12.5,
@@ -15420,7 +15571,7 @@ window.HOUSE_DESIGN={
         "type": "inspection"
       },
       {
-        "id": "D-111",
+        "id": "D-112",
         "system": "waste",
         "point": [
           7.25,
@@ -15432,7 +15583,7 @@ window.HOUSE_DESIGN={
         "type": "inspection"
       },
       {
-        "id": "D-112",
+        "id": "D-113",
         "system": "waste",
         "point": [
           8.0,
@@ -15444,7 +15595,7 @@ window.HOUSE_DESIGN={
         "type": "septic_inlet"
       },
       {
-        "id": "D-113",
+        "id": "D-114",
         "system": "waste",
         "point": [
           11.6,
@@ -15456,7 +15607,7 @@ window.HOUSE_DESIGN={
         "type": "septic_outlet"
       },
       {
-        "id": "D-114",
+        "id": "D-115",
         "system": "waste",
         "point": [
           13.4,
@@ -15468,24 +15619,12 @@ window.HOUSE_DESIGN={
         "type": "future_connection"
       },
       {
-        "id": "D-115",
+        "id": "D-116",
         "system": "cold",
         "point": [
           10.84,
-          3.39,
+          3.44,
           0.95
-        ],
-        "floor": "front",
-        "label": "水槽",
-        "type": "sink"
-      },
-      {
-        "id": "D-116",
-        "system": "hot",
-        "point": [
-          10.84,
-          3.39,
-          1.03
         ],
         "floor": "front",
         "label": "水槽",
@@ -15493,11 +15632,11 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-117",
-        "system": "waste",
+        "system": "hot",
         "point": [
           10.84,
-          3.39,
-          0.8
+          3.44,
+          1.03
         ],
         "floor": "front",
         "label": "水槽",
@@ -15505,19 +15644,19 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-118",
-        "system": "cold",
+        "system": "waste",
         "point": [
           10.84,
-          4.3,
-          0.95
+          3.44,
+          0.8
         ],
         "floor": "front",
-        "label": "洗碗机预留600",
-        "type": "dishwasher"
+        "label": "水槽",
+        "type": "sink"
       },
       {
         "id": "D-119",
-        "system": "waste",
+        "system": "cold",
         "point": [
           10.84,
           4.3,
@@ -15529,35 +15668,35 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-120",
-        "system": "cold",
+        "system": "waste",
         "point": [
-          3.69,
-          23.75,
+          10.84,
+          4.3,
           0.95
         ],
-        "floor": "rear1",
-        "label": "洗衣机",
-        "type": "washer"
+        "floor": "front",
+        "label": "洗碗机预留600",
+        "type": "dishwasher"
       },
       {
         "id": "D-121",
-        "system": "waste",
-        "point": [
-          3.69,
-          23.75,
-          0.95
-        ],
-        "floor": "rear1",
-        "label": "洗衣机",
-        "type": "washer"
-      },
-      {
-        "id": "D-122",
         "system": "cold",
         "point": [
           1.71,
           23.65,
           1.45
+        ],
+        "floor": "rear1",
+        "label": "淋浴区",
+        "type": "shower"
+      },
+      {
+        "id": "D-122",
+        "system": "hot",
+        "point": [
+          1.71,
+          23.65,
+          1.53
         ],
         "floor": "rear1",
         "label": "淋浴区",
@@ -15565,11 +15704,11 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-123",
-        "system": "hot",
+        "system": "waste",
         "point": [
           1.71,
           23.65,
-          1.53
+          0.318
         ],
         "floor": "rear1",
         "label": "淋浴区",
@@ -15577,23 +15716,23 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-124",
-        "system": "waste",
-        "point": [
-          1.71,
-          23.65,
-          0.318
-        ],
-        "floor": "rear1",
-        "label": "淋浴区",
-        "type": "shower"
-      },
-      {
-        "id": "D-125",
         "system": "cold",
         "point": [
           1.29,
           22.75,
           0.85
+        ],
+        "floor": "rear1",
+        "label": "坐便器",
+        "type": "wc"
+      },
+      {
+        "id": "D-125",
+        "system": "waste",
+        "point": [
+          1.29,
+          22.75,
+          0.38
         ],
         "floor": "rear1",
         "label": "坐便器",
@@ -15601,58 +15740,10 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-126",
-        "system": "waste",
-        "point": [
-          1.29,
-          22.75,
-          0.38
-        ],
-        "floor": "rear1",
-        "label": "坐便器",
-        "type": "wc"
-      },
-      {
-        "id": "D-127",
         "system": "cold",
         "point": [
-          1.145,
-          22.05,
-          1.05
-        ],
-        "floor": "rear1",
-        "label": "洗手台",
-        "type": "vanity"
-      },
-      {
-        "id": "D-128",
-        "system": "hot",
-        "point": [
-          1.145,
-          22.05,
-          1.13
-        ],
-        "floor": "rear1",
-        "label": "洗手台",
-        "type": "vanity"
-      },
-      {
-        "id": "D-129",
-        "system": "waste",
-        "point": [
-          1.145,
-          22.05,
-          0.8
-        ],
-        "floor": "rear1",
-        "label": "洗手台",
-        "type": "vanity"
-      },
-      {
-        "id": "D-130",
-        "system": "cold",
-        "point": [
-          12.475,
-          23.63,
+          12.425,
+          23.66,
           1.45
         ],
         "floor": "rear1",
@@ -15660,11 +15751,11 @@ window.HOUSE_DESIGN={
         "type": "shower"
       },
       {
-        "id": "D-131",
+        "id": "D-127",
         "system": "hot",
         "point": [
-          12.475,
-          23.63,
+          12.425,
+          23.66,
           1.53
         ],
         "floor": "rear1",
@@ -15672,11 +15763,11 @@ window.HOUSE_DESIGN={
         "type": "shower"
       },
       {
-        "id": "D-132",
+        "id": "D-128",
         "system": "waste",
         "point": [
-          12.475,
-          23.63,
+          12.425,
+          23.66,
           0.318
         ],
         "floor": "rear1",
@@ -15684,11 +15775,11 @@ window.HOUSE_DESIGN={
         "type": "shower"
       },
       {
-        "id": "D-133",
+        "id": "D-129",
         "system": "cold",
         "point": [
-          13.665,
-          22.95,
+          13.71,
+          23.01,
           0.85
         ],
         "floor": "rear1",
@@ -15696,11 +15787,11 @@ window.HOUSE_DESIGN={
         "type": "wc"
       },
       {
-        "id": "D-134",
+        "id": "D-130",
         "system": "waste",
         "point": [
-          13.665,
-          22.95,
+          13.71,
+          23.01,
           0.38
         ],
         "floor": "rear1",
@@ -15708,48 +15799,96 @@ window.HOUSE_DESIGN={
         "type": "wc"
       },
       {
-        "id": "D-135",
+        "id": "D-131",
         "system": "cold",
         "point": [
-          13.785,
-          22.33,
+          12.95,
+          22.17,
           1.05
         ],
         "floor": "rear1",
-        "label": "洗手台",
+        "label": "南墙 1.2m 宽洗手台",
+        "type": "vanity"
+      },
+      {
+        "id": "D-132",
+        "system": "hot",
+        "point": [
+          12.95,
+          22.17,
+          1.13
+        ],
+        "floor": "rear1",
+        "label": "南墙 1.2m 宽洗手台",
+        "type": "vanity"
+      },
+      {
+        "id": "D-133",
+        "system": "waste",
+        "point": [
+          12.95,
+          22.17,
+          0.8
+        ],
+        "floor": "rear1",
+        "label": "南墙 1.2m 宽洗手台",
+        "type": "vanity"
+      },
+      {
+        "id": "D-134",
+        "system": "cold",
+        "point": [
+          3.46,
+          23.84,
+          1.05
+        ],
+        "floor": "rear1",
+        "label": "干区外置洗手台",
+        "type": "vanity"
+      },
+      {
+        "id": "D-135",
+        "system": "hot",
+        "point": [
+          3.46,
+          23.84,
+          1.13
+        ],
+        "floor": "rear1",
+        "label": "干区外置洗手台",
         "type": "vanity"
       },
       {
         "id": "D-136",
-        "system": "hot",
+        "system": "waste",
         "point": [
-          13.785,
-          22.33,
-          1.13
+          3.46,
+          23.84,
+          0.8
         ],
         "floor": "rear1",
-        "label": "洗手台",
+        "label": "干区外置洗手台",
         "type": "vanity"
       },
       {
         "id": "D-137",
-        "system": "waste",
-        "point": [
-          13.785,
-          22.33,
-          0.8
-        ],
-        "floor": "rear1",
-        "label": "洗手台",
-        "type": "vanity"
-      },
-      {
-        "id": "D-138",
         "system": "cold",
         "point": [
           1.71,
           23.65,
           4.75
+        ],
+        "floor": "rear2",
+        "label": "淋浴区",
+        "type": "shower"
+      },
+      {
+        "id": "D-138",
+        "system": "hot",
+        "point": [
+          1.71,
+          23.65,
+          4.83
         ],
         "floor": "rear2",
         "label": "淋浴区",
@@ -15757,11 +15896,11 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-139",
-        "system": "hot",
+        "system": "waste",
         "point": [
           1.71,
           23.65,
-          4.83
+          3.618
         ],
         "floor": "rear2",
         "label": "淋浴区",
@@ -15769,23 +15908,23 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-140",
-        "system": "waste",
-        "point": [
-          1.71,
-          23.65,
-          3.618
-        ],
-        "floor": "rear2",
-        "label": "淋浴区",
-        "type": "shower"
-      },
-      {
-        "id": "D-141",
         "system": "cold",
         "point": [
           1.29,
           22.75,
           4.15
+        ],
+        "floor": "rear2",
+        "label": "坐便器",
+        "type": "wc"
+      },
+      {
+        "id": "D-141",
+        "system": "waste",
+        "point": [
+          1.29,
+          22.75,
+          3.68
         ],
         "floor": "rear2",
         "label": "坐便器",
@@ -15793,23 +15932,23 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-142",
-        "system": "waste",
-        "point": [
-          1.29,
-          22.75,
-          3.68
-        ],
-        "floor": "rear2",
-        "label": "坐便器",
-        "type": "wc"
-      },
-      {
-        "id": "D-143",
         "system": "cold",
         "point": [
           1.145,
           22.05,
           4.35
+        ],
+        "floor": "rear2",
+        "label": "洗手台",
+        "type": "vanity"
+      },
+      {
+        "id": "D-143",
+        "system": "hot",
+        "point": [
+          1.145,
+          22.05,
+          4.43
         ],
         "floor": "rear2",
         "label": "洗手台",
@@ -15817,11 +15956,11 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-144",
-        "system": "hot",
+        "system": "waste",
         "point": [
           1.145,
           22.05,
-          4.43
+          4.1
         ],
         "floor": "rear2",
         "label": "洗手台",
@@ -15829,22 +15968,10 @@ window.HOUSE_DESIGN={
       },
       {
         "id": "D-145",
-        "system": "waste",
-        "point": [
-          1.145,
-          22.05,
-          4.1
-        ],
-        "floor": "rear2",
-        "label": "洗手台",
-        "type": "vanity"
-      },
-      {
-        "id": "D-146",
         "system": "cold",
         "point": [
-          12.475,
-          23.63,
+          12.425,
+          23.66,
           4.75
         ],
         "floor": "rear2",
@@ -15852,11 +15979,11 @@ window.HOUSE_DESIGN={
         "type": "shower"
       },
       {
-        "id": "D-147",
+        "id": "D-146",
         "system": "hot",
         "point": [
-          12.475,
-          23.63,
+          12.425,
+          23.66,
           4.83
         ],
         "floor": "rear2",
@@ -15864,11 +15991,11 @@ window.HOUSE_DESIGN={
         "type": "shower"
       },
       {
-        "id": "D-148",
+        "id": "D-147",
         "system": "waste",
         "point": [
-          12.475,
-          23.63,
+          12.425,
+          23.66,
           3.618
         ],
         "floor": "rear2",
@@ -15876,11 +16003,11 @@ window.HOUSE_DESIGN={
         "type": "shower"
       },
       {
-        "id": "D-149",
+        "id": "D-148",
         "system": "cold",
         "point": [
-          13.665,
-          22.95,
+          13.71,
+          23.01,
           4.15
         ],
         "floor": "rear2",
@@ -15888,11 +16015,11 @@ window.HOUSE_DESIGN={
         "type": "wc"
       },
       {
-        "id": "D-150",
+        "id": "D-149",
         "system": "waste",
         "point": [
-          13.665,
-          22.95,
+          13.71,
+          23.01,
           3.68
         ],
         "floor": "rear2",
@@ -15900,43 +16027,43 @@ window.HOUSE_DESIGN={
         "type": "wc"
       },
       {
-        "id": "D-151",
+        "id": "D-150",
         "system": "cold",
         "point": [
-          13.785,
-          22.33,
+          12.95,
+          22.17,
           4.35
         ],
         "floor": "rear2",
-        "label": "洗手台",
+        "label": "南墙 1.2m 宽洗手台",
+        "type": "vanity"
+      },
+      {
+        "id": "D-151",
+        "system": "hot",
+        "point": [
+          12.95,
+          22.17,
+          4.43
+        ],
+        "floor": "rear2",
+        "label": "南墙 1.2m 宽洗手台",
         "type": "vanity"
       },
       {
         "id": "D-152",
-        "system": "hot",
+        "system": "waste",
         "point": [
-          13.785,
-          22.33,
-          4.43
+          12.95,
+          22.17,
+          4.1
         ],
         "floor": "rear2",
-        "label": "洗手台",
+        "label": "南墙 1.2m 宽洗手台",
         "type": "vanity"
       },
       {
         "id": "D-153",
-        "system": "waste",
-        "point": [
-          13.785,
-          22.33,
-          4.1
-        ],
-        "floor": "rear2",
-        "label": "洗手台",
-        "type": "vanity"
-      },
-      {
-        "id": "D-154",
         "system": "waste",
         "point": [
           1.7,
@@ -15945,6 +16072,20 @@ window.HOUSE_DESIGN={
         ],
         "floor": "rear1",
         "label": "西淋浴地漏",
+        "type": "floor_drain",
+        "roomId": "rear1-1",
+        "trap": "带可维护水封防臭，避免重复存水弯"
+      },
+      {
+        "id": "D-154",
+        "system": "waste",
+        "point": [
+          2.25,
+          23.05,
+          0.318
+        ],
+        "floor": "rear1",
+        "label": "西卫浴干区地漏",
         "type": "floor_drain",
         "roomId": "rear1-1",
         "trap": "带可维护水封防臭，避免重复存水弯"
@@ -15953,20 +16094,6 @@ window.HOUSE_DESIGN={
         "id": "D-155",
         "system": "waste",
         "point": [
-          2.25,
-          23.05,
-          0.318
-        ],
-        "floor": "rear1",
-        "label": "西卫浴干区地漏",
-        "type": "floor_drain",
-        "roomId": "rear1-1",
-        "trap": "带可维护水封防臭，避免重复存水弯"
-      },
-      {
-        "id": "D-156",
-        "system": "waste",
-        "point": [
           12.5,
           23.65,
           0.318
@@ -15978,7 +16105,7 @@ window.HOUSE_DESIGN={
         "trap": "带可维护水封防臭，避免重复存水弯"
       },
       {
-        "id": "D-157",
+        "id": "D-156",
         "system": "waste",
         "point": [
           12.85,
@@ -15992,7 +16119,7 @@ window.HOUSE_DESIGN={
         "trap": "带可维护水封防臭，避免重复存水弯"
       },
       {
-        "id": "D-158",
+        "id": "D-157",
         "system": "waste",
         "point": [
           1.7,
@@ -16006,7 +16133,7 @@ window.HOUSE_DESIGN={
         "trap": "带可维护水封防臭，避免重复存水弯"
       },
       {
-        "id": "D-159",
+        "id": "D-158",
         "system": "waste",
         "point": [
           2.25,
@@ -16020,7 +16147,7 @@ window.HOUSE_DESIGN={
         "trap": "带可维护水封防臭，避免重复存水弯"
       },
       {
-        "id": "D-160",
+        "id": "D-159",
         "system": "waste",
         "point": [
           12.5,
@@ -16034,7 +16161,7 @@ window.HOUSE_DESIGN={
         "trap": "带可维护水封防臭，避免重复存水弯"
       },
       {
-        "id": "D-161",
+        "id": "D-160",
         "system": "waste",
         "point": [
           12.85,
@@ -16048,7 +16175,7 @@ window.HOUSE_DESIGN={
         "trap": "带可维护水封防臭，避免重复存水弯"
       },
       {
-        "id": "D-162",
+        "id": "D-161",
         "system": "cold",
         "point": [
           1.17,
@@ -16060,7 +16187,7 @@ window.HOUSE_DESIGN={
         "type": "tap"
       },
       {
-        "id": "D-163",
+        "id": "D-162",
         "system": "waste",
         "point": [
           1.17,
@@ -16072,7 +16199,7 @@ window.HOUSE_DESIGN={
         "type": "waste"
       },
       {
-        "id": "D-164",
+        "id": "D-163",
         "system": "electric",
         "point": [
           0.82,
@@ -16085,7 +16212,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-W1"
       },
       {
-        "id": "D-165",
+        "id": "D-164",
         "system": "waste",
         "point": [
           1.17,
@@ -16097,7 +16224,7 @@ window.HOUSE_DESIGN={
         "type": "waste"
       },
       {
-        "id": "D-166",
+        "id": "D-165",
         "system": "electric",
         "point": [
           0.82,
@@ -16110,7 +16237,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-W2"
       },
       {
-        "id": "D-167",
+        "id": "D-166",
         "system": "cold",
         "point": [
           1.2,
@@ -16122,7 +16249,7 @@ window.HOUSE_DESIGN={
         "type": "tap"
       },
       {
-        "id": "D-168",
+        "id": "D-167",
         "system": "waste",
         "point": [
           1.2,
@@ -16134,7 +16261,7 @@ window.HOUSE_DESIGN={
         "type": "waste"
       },
       {
-        "id": "D-169",
+        "id": "D-168",
         "system": "electric",
         "point": [
           0.82,
@@ -16147,7 +16274,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-W3"
       },
       {
-        "id": "D-170",
+        "id": "D-169",
         "system": "cold",
         "point": [
           1.17,
@@ -16159,7 +16286,7 @@ window.HOUSE_DESIGN={
         "type": "tap"
       },
       {
-        "id": "D-171",
+        "id": "D-170",
         "system": "waste",
         "point": [
           1.17,
@@ -16171,7 +16298,7 @@ window.HOUSE_DESIGN={
         "type": "waste"
       },
       {
-        "id": "D-172",
+        "id": "D-171",
         "system": "waste",
         "point": [
           1.65,
@@ -16183,7 +16310,7 @@ window.HOUSE_DESIGN={
         "type": "floor_drain"
       },
       {
-        "id": "D-173",
+        "id": "D-172",
         "system": "cold",
         "point": [
           3.3,
@@ -16195,7 +16322,7 @@ window.HOUSE_DESIGN={
         "type": "tap"
       },
       {
-        "id": "D-174",
+        "id": "D-173",
         "system": "waste",
         "point": [
           3.3,
@@ -16207,7 +16334,7 @@ window.HOUSE_DESIGN={
         "type": "waste"
       },
       {
-        "id": "D-175",
+        "id": "D-174",
         "system": "waste",
         "point": [
           4.2,
@@ -16219,7 +16346,7 @@ window.HOUSE_DESIGN={
         "type": "floor_drain"
       },
       {
-        "id": "D-176",
+        "id": "D-175",
         "system": "electric",
         "point": [
           4.025,
@@ -16233,7 +16360,7 @@ window.HOUSE_DESIGN={
         "applianceId": "upper-combo"
       },
       {
-        "id": "D-177",
+        "id": "D-176",
         "system": "cold",
         "point": [
           3.34,
@@ -16245,7 +16372,7 @@ window.HOUSE_DESIGN={
         "type": "tap"
       },
       {
-        "id": "D-178",
+        "id": "D-177",
         "system": "waste",
         "point": [
           3.34,
@@ -16259,7 +16386,7 @@ window.HOUSE_DESIGN={
         "trap": "独立存水弯及可拆清扫口，禁止接雨水"
       },
       {
-        "id": "D-179",
+        "id": "D-178",
         "system": "waste",
         "point": [
           3.35,
@@ -16273,7 +16400,7 @@ window.HOUSE_DESIGN={
         "trap": "独立水封；保持补水与检修"
       },
       {
-        "id": "D-180",
+        "id": "D-179",
         "system": "waste",
         "point": [
           0.18,
@@ -16285,7 +16412,7 @@ window.HOUSE_DESIGN={
         "type": "cleanout"
       },
       {
-        "id": "D-181",
+        "id": "D-180",
         "system": "electric",
         "point": [
           3.15,
@@ -16298,7 +16425,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-EXT-L"
       },
       {
-        "id": "D-182",
+        "id": "D-181",
         "system": "electric",
         "point": [
           3.15,
@@ -16312,7 +16439,7 @@ window.HOUSE_DESIGN={
         "applianceId": "pavilion-drying"
       },
       {
-        "id": "D-183",
+        "id": "D-182",
         "system": "electric",
         "point": [
           4.3,
@@ -16325,7 +16452,7 @@ window.HOUSE_DESIGN={
         "circuit": "DB0-D1"
       },
       {
-        "id": "D-184",
+        "id": "D-183",
         "system": "rain",
         "point": [
           13.75,
@@ -16337,7 +16464,7 @@ window.HOUSE_DESIGN={
         "type": "outlet"
       },
       {
-        "id": "D-185",
+        "id": "D-184",
         "system": "rain",
         "point": [
           14.15,
@@ -16349,7 +16476,7 @@ window.HOUSE_DESIGN={
         "type": "rain_drain"
       },
       {
-        "id": "D-186",
+        "id": "D-185",
         "system": "rain",
         "point": [
           14.15,
@@ -16361,7 +16488,7 @@ window.HOUSE_DESIGN={
         "type": "rain_drain"
       },
       {
-        "id": "D-187",
+        "id": "D-186",
         "system": "rain",
         "point": [
           11.48,
@@ -16373,10 +16500,22 @@ window.HOUSE_DESIGN={
         "type": "rain_drain"
       },
       {
-        "id": "D-188",
+        "id": "D-187",
         "system": "rain",
         "point": [
           0.12,
+          6.3,
+          3.6
+        ],
+        "floor": "front",
+        "label": "RW 屋面雨水口（暂定）",
+        "type": "rain_drain"
+      },
+      {
+        "id": "D-188",
+        "system": "rain",
+        "point": [
+          11.94,
           6.3,
           3.6
         ],
@@ -16388,11 +16527,11 @@ window.HOUSE_DESIGN={
         "id": "D-189",
         "system": "rain",
         "point": [
-          11.94,
-          6.3,
-          3.6
+          0.12,
+          15.28,
+          7.9
         ],
-        "floor": "front",
+        "floor": "rear2",
         "label": "RW 屋面雨水口（暂定）",
         "type": "rain_drain"
       },
@@ -16400,7 +16539,7 @@ window.HOUSE_DESIGN={
         "id": "D-190",
         "system": "rain",
         "point": [
-          0.12,
+          11.94,
           15.28,
           7.9
         ],
@@ -16412,18 +16551,6 @@ window.HOUSE_DESIGN={
         "id": "D-191",
         "system": "rain",
         "point": [
-          11.94,
-          15.28,
-          7.9
-        ],
-        "floor": "rear2",
-        "label": "RW 屋面雨水口（暂定）",
-        "type": "rain_drain"
-      },
-      {
-        "id": "D-192",
-        "system": "rain",
-        "point": [
           1.76,
           5.58,
           6.35
@@ -16433,7 +16560,7 @@ window.HOUSE_DESIGN={
         "type": "rain_drain"
       },
       {
-        "id": "D-193",
+        "id": "D-192",
         "system": "rain",
         "point": [
           14.12,
@@ -16445,7 +16572,7 @@ window.HOUSE_DESIGN={
         "type": "rain_drain"
       },
       {
-        "id": "D-194",
+        "id": "D-193",
         "system": "rain",
         "point": [
           1.875,
@@ -16457,7 +16584,7 @@ window.HOUSE_DESIGN={
         "type": "rain_drain"
       },
       {
-        "id": "D-195",
+        "id": "D-194",
         "system": "cold",
         "point": [
           4.19,
@@ -16470,7 +16597,97 @@ window.HOUSE_DESIGN={
         "note": "水池冷水支管分接，设可检修关断及防回流；不与排水相接。"
       },
       {
+        "id": "D-195",
+        "system": "electric",
+        "point": [
+          10.95,
+          -4.2,
+          1.3
+        ],
+        "floor": "site",
+        "label": "EV1 前场新能源充电桩预留（7/11kW防雨箱）",
+        "type": "equipment",
+        "circuit": "DB0-EV1"
+      },
+      {
         "id": "D-196",
+        "system": "electric",
+        "point": [
+          7.62,
+          16.1,
+          6.8
+        ],
+        "floor": "rear2",
+        "label": "PV1 屋顶光伏/空气能 Φ50 预留竖井",
+        "type": "equipment",
+        "circuit": "DB1-PV1"
+      },
+      {
+        "id": "D-197",
+        "system": "electric",
+        "point": [
+          0.82,
+          8.65,
+          1.35
+        ],
+        "floor": "rear1",
+        "label": "EX-W 西连廊洗衣区湿度感应排风/除湿插座",
+        "type": "socket",
+        "circuit": "DB1-S"
+      },
+      {
+        "id": "D-198",
+        "system": "electric",
+        "point": [
+          11.12,
+          19.25,
+          0.95
+        ],
+        "floor": "rear1",
+        "label": "SOS-1 老人床头紧急呼叫按钮预留",
+        "type": "switch",
+        "circuit": "DB1-L"
+      },
+      {
+        "id": "D-199",
+        "system": "electric",
+        "point": [
+          14.06,
+          22.85,
+          0.72
+        ],
+        "floor": "rear1",
+        "label": "SOS-2 老人套卫坐便旁紧急呼叫预留",
+        "type": "switch",
+        "circuit": "DB1-L"
+      },
+      {
+        "id": "D-200",
+        "system": "electric",
+        "point": [
+          10.25,
+          10.5,
+          4.1
+        ],
+        "floor": "rear2",
+        "label": "SHADE 中庭室外遮阳与低位防蚊拔风百叶电源",
+        "type": "equipment",
+        "circuit": "DB2-A06"
+      },
+      {
+        "id": "D-201",
+        "system": "cold",
+        "point": [
+          10.92,
+          -2.2,
+          0.65
+        ],
+        "floor": "site",
+        "label": "CW-EXT 杂物屋西侧防冻洗车/农具冲洗水龙头",
+        "type": "tap"
+      },
+      {
+        "id": "D-202",
         "system": "rain",
         "point": [
           1.875,
@@ -16482,7 +16699,7 @@ window.HOUSE_DESIGN={
         "type": "rain_drain"
       },
       {
-        "id": "D-197",
+        "id": "D-203",
         "system": "rain",
         "point": [
           0.16,
@@ -16609,7 +16826,7 @@ window.HOUSE_DESIGN={
         "id": "DB0-A07",
         "panel": "DB0",
         "use": "appliance",
-        "label": "K7 电饼铛电源",
+        "label": "K8 电饭煲电源",
         "dedicated": true,
         "rcd_mA": 30,
         "cable": "按长度、敷设与负荷核算",
@@ -16620,7 +16837,7 @@ window.HOUSE_DESIGN={
         "id": "DB0-A08",
         "panel": "DB0",
         "use": "appliance",
-        "label": "K8 电饭煲电源",
+        "label": "K7 电饼铛电源",
         "dedicated": true,
         "rcd_mA": 30,
         "cable": "按长度、敷设与负荷核算",
@@ -16639,17 +16856,6 @@ window.HOUSE_DESIGN={
         "earthing": "PE保护导体连续；禁止以零线代替"
       },
       {
-        "id": "DB1-A01",
-        "panel": "DB1",
-        "use": "appliance",
-        "label": "W1 洗衣机专用",
-        "dedicated": true,
-        "rcd_mA": 30,
-        "cable": "按长度、敷设与负荷核算",
-        "breaker": "按设备与线缆校核",
-        "earthing": "PE保护导体连续；禁止以零线代替"
-      },
-      {
         "id": "DB2-S",
         "panel": "DB2",
         "use": "socket",
@@ -16661,7 +16867,7 @@ window.HOUSE_DESIGN={
         "earthing": "PE保护导体连续；禁止以零线代替"
       },
       {
-        "id": "DB1-A02",
+        "id": "DB1-A01",
         "panel": "DB1",
         "use": "appliance",
         "label": "VF 东套卫排风电源预留",
@@ -16694,7 +16900,7 @@ window.HOUSE_DESIGN={
         "earthing": "PE保护导体连续；禁止以零线代替"
       },
       {
-        "id": "DB1-A03",
+        "id": "DB1-A02",
         "panel": "DB1",
         "use": "appliance",
         "label": "AC-2 空调专用电源预留",
@@ -16705,7 +16911,7 @@ window.HOUSE_DESIGN={
         "earthing": "PE保护导体连续；禁止以零线代替"
       },
       {
-        "id": "DB1-A04",
+        "id": "DB1-A03",
         "panel": "DB1",
         "use": "appliance",
         "label": "AC-3 空调专用电源预留",
@@ -16742,6 +16948,28 @@ window.HOUSE_DESIGN={
         "panel": "DB2",
         "use": "appliance",
         "label": "AC-6 空调专用电源预留",
+        "dedicated": true,
+        "rcd_mA": 30,
+        "cable": "按长度、敷设与负荷核算",
+        "breaker": "按设备与线缆校核",
+        "earthing": "PE保护导体连续；禁止以零线代替"
+      },
+      {
+        "id": "DB1-A04",
+        "panel": "DB1",
+        "use": "appliance",
+        "label": "AC-7 空调专用电源预留",
+        "dedicated": true,
+        "rcd_mA": 30,
+        "cable": "按长度、敷设与负荷核算",
+        "breaker": "按设备与线缆校核",
+        "earthing": "PE保护导体连续；禁止以零线代替"
+      },
+      {
+        "id": "DB0-A10",
+        "panel": "DB0",
+        "use": "appliance",
+        "label": "AC-8 空调专用电源预留",
         "dedicated": true,
         "rcd_mA": 30,
         "cable": "按长度、敷设与负荷核算",
@@ -16813,6 +17041,39 @@ window.HOUSE_DESIGN={
         "cable": "沿前屋檐口与亭梁穿管，按机型功率选线",
         "breaker": "按设备校核",
         "earthing": "机壳及金属安装件PE连续"
+      },
+      {
+        "id": "DB0-EV1",
+        "panel": "DB0",
+        "use": "appliance",
+        "label": "前场新能源充电桩预留",
+        "dedicated": true,
+        "rcd_mA": 30,
+        "cable": "预埋地坪穿线管至东车位旁，按7/11kW选线",
+        "breaker": "独立漏保空开按桩体核定",
+        "earthing": "独立PE接地"
+      },
+      {
+        "id": "DB1-PV1",
+        "panel": "DB1",
+        "use": "appliance",
+        "label": "屋顶光伏/空气能预留管路",
+        "dedicated": true,
+        "rcd_mA": 30,
+        "cable": "预埋Φ50穿线管通南坡阁楼",
+        "breaker": "按后期装机容量配置",
+        "earthing": "独立接地与防雷按专项设计"
+      },
+      {
+        "id": "DB2-A06",
+        "panel": "DB2",
+        "use": "appliance",
+        "label": "SHADE 中庭室外遮阳与低位防蚊拔风百叶电源",
+        "dedicated": true,
+        "rcd_mA": 30,
+        "cable": "按长度、敷设与负荷核算",
+        "breaker": "按设备与线缆校核",
+        "earthing": "PE保护导体连续；禁止以零线代替"
       }
     ],
     "notes": [
@@ -17003,11 +17264,11 @@ window.HOUSE_DESIGN={
           2.75
         ],
         "outdoor": [
-          4.1,
-          25.25,
+          14.65,
+          20.6,
           0.85
         ],
-        "side": "east",
+        "side": "east_near",
         "refrigerant": [
           [
             10.95,
@@ -17015,23 +17276,23 @@ window.HOUSE_DESIGN={
             2.75
           ],
           [
-            10.95,
-            24.55,
+            14.52,
+            17.65,
             2.75
           ],
           [
-            4.1,
-            24.55,
+            14.52,
+            20.6,
             2.75
           ],
           [
-            4.1,
-            25.25,
-            2.75
+            14.52,
+            20.6,
+            0.85
           ],
           [
-            4.1,
-            25.25,
+            14.65,
+            20.6,
             0.85
           ]
         ],
@@ -17042,28 +17303,28 @@ window.HOUSE_DESIGN={
             2.6
           ],
           [
-            10.95,
-            24.55,
+            14.5,
+            17.65,
             2.6
           ],
           [
-            10.95,
-            24.55,
+            14.5,
+            20.6,
+            2.6
+          ],
+          [
+            14.5,
+            20.6,
             0.18
           ],
           [
-            6.9,
-            24.55,
-            0.18
-          ],
-          [
-            6.9,
+            14.5,
             24.8,
             0.18
           ],
           [
-            6.9,
-            28.8,
+            14.5,
+            28.6,
             0.1
           ]
         ]
@@ -17158,11 +17419,11 @@ window.HOUSE_DESIGN={
           6.05
         ],
         "outdoor": [
-          4.1,
-          25.25,
+          14.65,
+          20.6,
           2.05
         ],
-        "side": "east",
+        "side": "east_near",
         "refrigerant": [
           [
             10.95,
@@ -17170,7 +17431,82 @@ window.HOUSE_DESIGN={
             6.05
           ],
           [
+            14.52,
+            18.6,
+            6.05
+          ],
+          [
+            14.52,
+            20.6,
+            6.05
+          ],
+          [
+            14.52,
+            20.6,
+            2.05
+          ],
+          [
+            14.65,
+            20.6,
+            2.05
+          ]
+        ],
+        "condensate": [
+          [
             10.95,
+            18.6,
+            5.8999999999999995
+          ],
+          [
+            14.5,
+            18.6,
+            5.8999999999999995
+          ],
+          [
+            14.5,
+            20.6,
+            5.8999999999999995
+          ],
+          [
+            14.5,
+            20.6,
+            0.18
+          ],
+          [
+            14.5,
+            24.8,
+            0.18
+          ],
+          [
+            14.5,
+            28.6,
+            0.1
+          ]
+        ]
+      },
+      {
+        "id": "AC-6",
+        "label": "家庭厅",
+        "floor": "rear2",
+        "indoor": [
+          7.62,
+          20.8,
+          6.05
+        ],
+        "outdoor": [
+          4.1,
+          25.25,
+          2.05
+        ],
+        "side": "north",
+        "refrigerant": [
+          [
+            7.62,
+            20.8,
+            6.05
+          ],
+          [
+            7.62,
             24.55,
             6.05
           ],
@@ -17192,17 +17528,17 @@ window.HOUSE_DESIGN={
         ],
         "condensate": [
           [
-            10.95,
-            18.6,
+            7.62,
+            20.8,
             5.8999999999999995
           ],
           [
-            10.95,
+            7.62,
             24.55,
             5.8999999999999995
           ],
           [
-            10.95,
+            7.62,
             24.55,
             0.18
           ],
@@ -17224,40 +17560,40 @@ window.HOUSE_DESIGN={
         ]
       },
       {
-        "id": "AC-6",
-        "label": "家庭厅",
-        "floor": "rear2",
+        "id": "AC-7",
+        "label": "堂屋圆桌区",
+        "floor": "rear1",
         "indoor": [
-          7.62,
-          20.8,
-          6.05
+          7.4,
+          23.8,
+          2.75
         ],
         "outdoor": [
           5.9,
           25.25,
           0.85
         ],
-        "side": "east",
+        "side": "north",
         "refrigerant": [
           [
-            7.62,
-            20.8,
-            6.05
+            7.4,
+            23.8,
+            2.75
           ],
           [
-            7.62,
+            7.4,
             24.55,
-            6.05
+            2.75
           ],
           [
             5.9,
             24.55,
-            6.05
+            2.75
           ],
           [
             5.9,
             25.25,
-            6.05
+            2.75
           ],
           [
             5.9,
@@ -17267,17 +17603,17 @@ window.HOUSE_DESIGN={
         ],
         "condensate": [
           [
-            7.62,
-            20.8,
-            5.8999999999999995
+            7.4,
+            23.8,
+            2.6
           ],
           [
-            7.62,
+            7.4,
             24.55,
-            5.8999999999999995
+            2.6
           ],
           [
-            7.62,
+            7.4,
             24.55,
             0.18
           ],
@@ -17297,17 +17633,81 @@ window.HOUSE_DESIGN={
             0.1
           ]
         ]
+      },
+      {
+        "id": "AC-8",
+        "label": "厨房专用空调 / 凉霸",
+        "floor": "front",
+        "indoor": [
+          8.15,
+          2.8,
+          2.75
+        ],
+        "outdoor": [
+          11.65,
+          1.1,
+          1.0
+        ],
+        "side": "front_east",
+        "refrigerant": [
+          [
+            8.15,
+            2.8,
+            2.75
+          ],
+          [
+            11.55,
+            2.8,
+            2.75
+          ],
+          [
+            11.55,
+            1.1,
+            2.75
+          ],
+          [
+            11.55,
+            1.1,
+            1.0
+          ],
+          [
+            11.65,
+            1.1,
+            1.0
+          ]
+        ],
+        "condensate": [
+          [
+            8.15,
+            2.8,
+            2.6
+          ],
+          [
+            11.52,
+            2.8,
+            2.6
+          ],
+          [
+            11.52,
+            1.1,
+            0.18
+          ],
+          [
+            11.52,
+            0.12,
+            0.12
+          ]
+        ]
       }
     ],
     "notes": [
-      "室内机避开床头和直吹床位，前房厨房暂不设空调，西厨餐区散热/排烟待设备选型。",
-      "后楼室外机集中在屋后西半部设备架，西侧客房室外机位于侧墙，需核实邻界和散热净距。",
-      "机架高度、上下间隔、支架和减振均为位置示意，按具体机型安装检修要求调整；不得以此确定机型或支架。",
+      "室内机避开床头和直吹床位；新增堂屋圆桌区（AC-7）与前屋厨房防油烟专用空调/凉霸（AC-8）预留。",
+      "东侧老人房（AC-3）与次卧（AC-5）外机就近移至东外墙支架，冷媒管由约17m缩短至约5m，冷凝水就近有组织排放。",
+      "西侧与中段室外机（AC-2/4/6/7）集中在屋后西中段设备架，与化粪池分区布置；客房（AC-1）与厨房（AC-8）就近靠侧外墙。",
+      "若外立面希望外机全部集中，建议后楼改用支持长配管的一拖多中央空调（带冷凝水提升泵）。",
       "冷媒管紫红色、冷凝水绿色；管线穿墙仅预留位置，不得穿承重梁柱，套管与防水封堵待深化。",
-      "后楼东侧机组先沿室内高位向北，再从屋后服务区接外机，避开右后侧封闭楼梯；实际路由和冷凝水坡度待深化。",
       "冷凝水单独收集至待定排水接点，不接化粪池、不滴在走廊楼梯；坡度、存水与接驳方式待现场设计。",
-      "空调独立电源点位见电气示意，负荷、电源保护、线径及接地待专业校核。",
-      "屋后机位在化粪池西侧，保留分区；化粪池检修清掏、通气口及外机散热/维护条件需现场协调。"
+      "空调独立电源点位见电气示意（共8路），负荷、电源保护、线径及接地待专业校核。"
     ]
   }
 };

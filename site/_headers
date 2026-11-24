@@ -1,2 +1,15 @@
 /*
   Cache-Control: public, max-age=0, must-revalidate
+/model/courtyard-house.glb
+  Cache-Control: public, max-age=604800
+/viewer/viewer.bundle.js
+  Cache-Control: public, max-age=604800
+/vendor/draco/*
+  Cache-Control: public, max-age=604800
+/assets/*
+  Cache-Control: public, max-age=604800
+/renders/*
+  Cache-Control: public, max-age=604800
+/精装效果图/*.jpg
+  Cache-Control: public, max-age=604800
+

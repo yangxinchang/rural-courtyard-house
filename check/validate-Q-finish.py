@@ -49,7 +49,7 @@ check("rear_bedrooms_light_stone", rear_finishes and all("石纹砖" in f for f 
 check("light_palette_note", "浅色" in design["version"], design["version"])
 
 html = (ROOT / "精装效果图/index.html").read_text()
-check("gallery_images", len(re.findall(r'<img src="\d\d-[^"]+\.png"', html)) == 13)
+check("gallery_images", len(re.findall(r'<img src="(?:thumbs/)?\d\d-[^"]+\.(?:png|webp)"', html)) == 13)
 check("gallery_title", "浅色精装" in html)
 check("gallery_material_section", 'id="material-advice"' in html)
 
@@ -59,8 +59,8 @@ check("index_links_gallery", "精装效果图/index.html" in index)
 visuals = [
     "Wall skirting", "Door casing", "Recessed downlight ring", "Linen upholstered headboard",
     "Timber wall slat", "Draped bed throw", "LIGHTROOF", "PAVILIONPOST",
-    "Woven rug", "Framed artwork", "Plant pot", "Kitchen open shelf", "Bathroom tile wainscot",
-    "Pantry jar", "Sofa arm blanket", "Bath mat",
+    "Woven rug", "Framed artwork", "Plant pot",
+    "Sofa arm blanket", "Bath mat",
 ]
 source = (ROOT / "scripts/interior_details.py").read_text() + (ROOT / "scripts/render_model.py").read_text()
 missing = [name for name in visuals if name not in source]

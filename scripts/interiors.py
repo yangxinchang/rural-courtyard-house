@@ -60,7 +60,7 @@ def furnishings():
         item("oven",0,(3.50,2.65,4.02,3.27),"嵌入式烤箱",.65),
         item("coffee",0,(3.57,1.97,3.95,2.43),"咖啡机",1.25),
         item("hob",0,(.91,1.29,1.41,1.91),"双眼灶 / 烟机",.93),
-        item("sink",0,(.91,3.05,1.41,3.73),"水槽",.93),
+        item("sink",0,(.91,3.10,1.41,3.78),"水槽",.93),
         item("fridge",0,(3.22,.87,4.02,1.65),"冰箱",2.05),
         item("table",0,(.98,4.85,2.78,5.65),"六人餐桌",.76),
         item("banquette",0,(.88,5.80,2.83,6.30),"三人餐区卡座",.85),
@@ -80,8 +80,7 @@ def furnishings():
         item("sofa",0,(.99,17.05,1.79,19.65),"起居沙发",.86,180),
         item("table",0,(2.45,17.65,2.95,18.95),"茶几",.4),
         item("tv",0,(3.66,18.25,4.02,19.30),"电视 / 矮柜",.55,180),
-        item("washer",2,(3.36,22.42,4.02,23.08),"洗衣机",.88),
-        item("cabinet",2,(2.88,22.42,3.33,23.08),"窗下家务矮柜",.76),
+        item("cabinet",2,(2.86,21.86,3.30,22.42),"扫拖基站与家政收纳",.76),
         {**item("bench",8,(13.62,14.92,14.08,15.92),"门厅开放鞋格换鞋凳",.45), 'shoe_storage':True},
     ] + bathroom(1) + bathroom(7,True)
     rear2 = [
@@ -116,9 +115,12 @@ def furnishings():
                 x1,y1,x2,y2=obj["bounds"]
                 obj["bounds"]=(x1,y1+1,x2,y2+1)
         group[:]=[obj for obj in group if obj['room']!=7]
-        group += [item('shower',7,(11.65,23.20,13.30,24.06),'北侧淋浴区',2.05),
-                  item('wc',7,(13.31,22.70,14.02,23.20),'坐便器',.72,180),
-                  item('vanity',7,(13.55,22.03,14.02,22.63),'洗手台 / 镜柜',.82,180)]
+        group += [item('shower',7,(11.55,23.22,13.30,24.10),'北侧淋浴区',2.05),
+                  item('wc',7,(13.36,22.76,14.06,23.26),'坐便器',.72,180),
+                  item('vanity',7,(12.35,21.92,13.55,22.42),'南墙 1.2m 宽洗手台 / 镜柜',.82,90)]
+    rear1[:]=[obj for obj in rear1 if not (obj['room']==1 and obj['kind']=='vanity')]
+    rear1.append(item('vanity',2,(2.90,23.56,4.02,24.12),'干区外置洗手台 / 镜柜',.82,270))
+    rear1.append(item('console',3,(7.14,23.62,7.56,24.04),'移动保温传菜餐车',.78))
     next(obj for obj in rear1 if obj['room']==7 and obj['kind']=='vanity')['open_shelf'] = True
     front=[obj for obj in front if not (obj['room']==0 and obj['kind'] in ('table','chair','banquette'))]
     next(obj for obj in front if obj['kind']=='fridge')['bounds']=(10.34,4.75,11.14,5.55)
@@ -126,9 +128,9 @@ def furnishings():
               {**item('cabinet',0,(10.54,3.87,11.14,4.70),'洗涤与电器地柜',.88),'countertop_only':True},
               item('cabinet',0,(8.95,5.70,11.10,6.30),'北侧小家电操作台',.88),
               {**item('wardrobe',0,(7.96,3.75,8.52,4.35),'厨房食品高柜',2.35),'mirrored':True},
-              {**item('microwave',0,(9.00,5.76,9.60,6.23),'微波炉预留',.38),'z':.94},
-              {**item('griddle',0,(9.04,.91,9.53,1.36),'电饼铛操作位',.14),'z':.94},
-              {**item('ricecooker',0,(9.75,.91,10.15,1.31),'电饭煲操作位',.35),'z':.94}]
+              {**item('microwave',0,(9.00,5.76,9.56,6.23),'微波炉预留',.38),'z':.94},
+              {**item('ricecooker',0,(9.68,5.80,10.08,6.20),'电饭煲操作位',.35),'z':.94},
+              {**item('griddle',0,(10.18,5.78,10.66,6.22),'电饼铛操作位',.14),'z':.94}]
     rear1 += [item('armchair',6,(9.68,23.20,10.48,23.98),'老人窗边休闲椅',.80),
               item('nightstand',6,(10.62,23.42,11.08,24.05),'老人休闲区矮边柜',.65)]
     for obj in rear1:
@@ -142,8 +144,8 @@ def furnishings():
     rear2 += [{**item('desk',0,(.90,19.96,1.38,20.96),'主卧梳妆台',.75),'dressing':True,'front':'east'},
               item('stool',0,(1.02,20.15,1.40,20.53),'主卧梳妆凳（收进台下）',.44)]
     hob=next(obj for obj in front if obj['kind']=='hob')
-    hob.update(bounds=(10.59,1.20,11.09,1.82),name='猛火灶 1（示意）',burners=1)
-    front.append({**item('hob',0,(10.59,1.94,11.09,2.56),'猛火灶 2（示意）',.93),'mirrored':True,'burners':1})
+    hob.update(bounds=(10.59,.95,11.09,1.53),name='猛火灶 1（示意）',burners=1)
+    front.append({**item('hob',0,(10.59,1.65,11.09,2.23),'猛火灶 2（示意）',.93),'mirrored':True,'burners':1})
     rear1.append(item('roundtable',3,(5.40,DINING_Y-.60,6.60,DINING_Y+.60),'六人圆桌餐叙会客',.76))
     for i in range(6):
         angle=math.radians(i*60);cx=6+.89*math.sin(angle);cy=DINING_Y+.89*math.cos(angle)
@@ -181,7 +183,7 @@ def decoration():
     add('rear2','rug',3,(5.27,18.65,6.96,21.17),'家庭厅休闲地毯',.024,.012,'fabric')
     add('rear2','shelf',3,(4.50,23.84,6.55,24.12),'双人书桌上方悬浮书架',1.48,.045,'oak')
     add('rear2','lightstrip',3,(4.58,23.94,6.45,23.98),'双人学习桌书架下阅读灯',1.445,.030,'light')
-    add('rear1','grabbar',7,(14.03,22.72,14.10,23.18),'坐便区扶手意向',.74,.035,'metal')
+    add('rear1','grabbar',7,(14.03,22.78,14.10,23.24),'坐便区扶手意向',.74,.035,'metal')
     add('rear1','grabbar',7,(11.44,23.35,11.51,23.98),'淋浴扶手意向',.92,.035,'metal')
     add('rear1','bench',7,(11.85,23.60,12.33,24.02),'老人淋浴座凳意向',.42,.06,'oak')
     for group,room,y,spans in (
@@ -198,8 +200,14 @@ def decoration():
         for obj in objects:
             x1,y1,x2,y2=obj['bounds'];room=obj['room']
             if obj['kind']=='vanity':
-                lx=x1 if obj['rotation']==0 else x2-.035
-                add(group,'lightstrip',room,(lx,y1+.06,lx+.025,y2-.06),'洗手台镜前灯',1.88,.045,'light')
+                rot=obj.get('rotation',0)
+                if rot==90:
+                    add(group,'lightstrip',room,(x1+.08,y1,x2-.08,y1+.028),'洗手台镜前灯',1.88,.045,'light')
+                elif rot==270:
+                    add(group,'lightstrip',room,(x1+.08,y2-.028,x2-.08,y2),'洗手台镜前灯',1.88,.045,'light')
+                else:
+                    lx=x1 if rot==0 else x2-.035
+                    add(group,'lightstrip',room,(lx,y1+.06,lx+.025,y2-.06),'洗手台镜前灯',1.88,.045,'light')
             if obj['kind']=='shower':
                 add(group,'shelf',room,(x1+.18,y2-.20,x1+.63,y2+.06),'淋浴置物层板',1.25,.05,'quartz')
             if obj['kind']=='bed' and group=='rear2' and room==5:
@@ -210,19 +218,20 @@ def decoration():
             add(group,'lightstrip',room,(x,y,x+.03,y+.06),'床头两侧阅读灯',1.3,.32,'light')
     for y1,y2 in ((16.80,17.02),(18.82,19.04)):
         add('rear1','curtain',0,(.86,y1,.93,y2),'西窗两侧帘片',.15,2.6,'fabric')
-    add('rear2','sheer',0,(.82,17.06,.86,18.78),'主卧西窗内嵌透光罗马帘',1.28,1.16,'fabric')
+    add('rear2','sheer',0,(.82,17.06,.86,18.78),'主卧西窗内嵌全遮光蜂巢隔热帘',1.28,1.16,'fabric')
+    # Simplify ceilings: reserve minimal double-eyelid coves for the 4 main public halls only (less dust/insects).
     for group,room,bounds in (
-        ('front',0,(7.96,.88,11.12,6.32)),('front',1,(4.36,.88,7.64,6.32)),
-        ('front',2,(.88,.88,4.04,6.32)),('rear1',0,(.88,15.88,4.04,21.24)),
-        ('rear1',3,(4.36,15.88,7.64,24.12)),('rear1',5,(7.96,15.88,11.12,21.24)),
-        ('rear2',0,(.88,16.30,4.04,21.24)),('rear2',3,(4.36,16.30,7.64,24.12)),
-        ('rear1',6,(7.96,21.44,11.12,24.12)),
-        ('rear2',5,(7.96,16.30,9.64,21.24)),('rear2',6,(7.96,21.44,11.12,24.12)),
+        ('front',1,(4.36,.88,7.64,6.32)),
+        ('rear1',0,(.88,15.88,4.04,21.24)),
+        ('rear1',3,(4.36,15.88,7.64,24.12)),
+        ('rear2',3,(4.36,16.30,7.64,24.12)),
     ):
-        add(group,'cove',room,bounds,'暖白叠级顶面与暗藏灯槽',2.88,.10,'oak')
+        add(group,'cove',room,bounds,'极简双眼皮边吊与闭合灯槽',2.88,.09,'oak')
         if group in ('rear1','rear2') and room==3:
             data[group][-1]['north_gap']=(5.22,6.78)
     add('front','slats',1,(4.33,2.35,4.37,4.20),'通堂木格栅背景',.10,2.35,'oak')
+    add('front','slats',1,(4.36,5.66,4.90,5.72),'通堂北端西侧端景格栅屏风',.04,2.55,'oak')
+    add('front','slats',1,(7.10,5.66,7.64,5.72),'通堂北端东侧端景格栅屏风',.04,2.55,'oak')
     add('rear1','slats',3,(4.33,18.80,4.37,20.50),'堂屋侧墙木格栅',.18,2.35,'oak')
     add('rear1','slats',0,(4.025,18.05,4.07,18.48),'起居电视侧格栅',.02,2.86,'oak')
     add('rear2','slats',3,(7.605,20.17,7.645,20.60),'家庭厅电视侧格栅',.02,2.86,'oak')
@@ -234,7 +243,7 @@ def decoration():
     add('rear1','lightstrip',6,(11.10,23.48,11.13,23.78),'老人休闲区阅读灯',1.45,.30,'light')
     add('rear1','lightstrip',5,(7.92,19.96,7.946,20.11),'床尾夜间导向灯',.24,.035,'light')
     add('rear1','lightstrip',6,(11.134,21.81,11.16,21.94),'套卫门外夜间导向灯',.24,.035,'light')
-    add('rear1','lightstrip',7,(13.57,22.10,13.60,22.55),'台盆下夜间导向灯',.377,.022,'light')
+    add('rear1','lightstrip',7,(12.50,21.95,13.40,21.98),'台盆下夜间导向灯',.377,.022,'light')
     add('rear2','lightstrip',6,(9.35,24.10,9.65,24.14),'次卧桌面阅读灯',1.12,.045,'light')
     add('rear2','lightstrip',6,(7.94,21.95,7.97,23.30),'次卧衣柜侧照明',2.50,.035,'light')
     for a,b in ((9.50,9.74),(10.61,10.88)):

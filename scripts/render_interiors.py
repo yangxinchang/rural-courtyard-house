@@ -25,10 +25,15 @@ scene.render.engine='CYCLES'
 scene.cycles.device='CPU'
 try:
     devices=bpy.context.preferences.addons['cycles'].preferences
-    devices.compute_device_type='OPTIX';devices.get_devices()
-    if any(device.type=='OPTIX' for device in devices.devices):
-        for device in devices.devices:device.use=device.type=='OPTIX'
-        scene.cycles.device='GPU'
+    for backend in ('OPTIX', 'CUDA', 'HIP', 'METAL'):
+        try:
+            devices.compute_device_type=backend;devices.get_devices()
+            if any(device.type==backend for device in devices.devices):
+                for device in devices.devices:device.use=device.type==backend
+                scene.cycles.device='GPU'
+                break
+        except (TypeError, RuntimeError):
+            continue
 except RuntimeError as error:
     print('Cycles GPU unavailable, retaining CPU:',error,flush=True)
 scene.cycles.samples=32 if preview else 160
@@ -40,8 +45,7 @@ scene.render.resolution_x=960 if preview else 2560
 scene.render.resolution_y=540 if preview else 1440
 scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'
-scene.render.threads_mode='FIXED'
-scene.render.threads=14
+scene.render.threads_mode='AUTO'
 scene.view_settings.view_transform='AgX'
 scene.view_settings.look='AgX - Medium High Contrast'
 scene.view_settings.exposure=-1.42

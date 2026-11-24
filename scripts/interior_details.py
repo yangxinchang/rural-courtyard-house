@@ -665,8 +665,8 @@ class Details:
         self.cyl("Tea kettle on sideboard", sb_x2 - .34, iy2 - .20, floor + .83, floor + 1.04, .085,
                  self.F.blackmetal, 20)
         self.bowl(sb_x2 - .74, iy2 - .20, floor + .83, .11)
-        # Remove duplicate north-window & west-wall art; keep clean breathing room + east focal artwork.
-        self.plant(ix2 - .30, iy2 - .38, floor, 1.05, .14)
+        # Place plant along west wall clear of the sideboard & new east-corner mobile serving cart.
+        self.plant(ix1 + .32, iy2 - 1.85, floor, 1.05, .14)
         self.art(ix2 - .012, iy1 + 6.22, floor + 1.24, 1.05, .62, "x", -1)
 
     def kitchen_dressing(self, room):
@@ -694,16 +694,17 @@ class Details:
                      self.F.darkwood, 0)
         self.box("North upper cabinet bottom lip", cab_x1, y2 - .344, cab_x2, y2 - .325, floor + 1.705, .015,
                  self.F.wood, .003)
-        self.box("Cutting board", 9.50, y2 - .46, 9.92, y2 - .20, top + .028, .024, self.F.wood, .008)
-        self.cyl("Kettle", 10.60, y2 - .35, top + .028, top + .25, .10, self.F.blackmetal, 24)
-        self.cyl("Utensil crock", 10.24, y2 - .40, top + .028, top + .19, .062, self.F.ceramic, 20)
+        # Place prep board & accessories in the expanded 870mm east prep zone (y=2.23..3.10), clear of north appliances.
+        self.box("Cutting board", 10.60, 2.42, 11.02, 2.86, top + .028, .024, self.F.wood, .008)
+        self.cyl("Kettle", 10.78, 5.95, top + .028, top + .25, .095, self.F.blackmetal, 24)
+        self.cyl("Utensil crock", 10.88, 2.94, top + .028, top + .19, .058, self.F.ceramic, 20)
         for index in range(3):
-            self.rod("Utensil", (10.22 + index * .02, y2 - .40, top + .19),
-                     (10.20 + index * .02, y2 - .40, top + .40), .005, self.F.wood, 6)
-        for xx in (9.08, 9.19):
-            self.cyl("Oil bottle", xx, y2 - .33, top + .028, top + .25, .040, self.F.glass, 16)
-        self.bowl(9.32, 1.16, top + .028, .13)
-        self.plant(10.72, 5.95, top + .028, .42, .095)
+            self.rod("Utensil", (10.86 + index * .02, 2.94, top + .19),
+                     (10.84 + index * .02, 2.94, top + .40), .005, self.F.wood, 6)
+        for yy in (2.30, 2.38):
+            self.cyl("Oil bottle", 11.02, yy, top + .028, top + .25, .036, self.F.glass, 16)
+        self.bowl(9.35, 1.16, top + .028, .13)
+        self.plant(9.95, 1.16, top + .028, .38, .085)
         for yy in (1.10, 2.05, 3.02, 3.98, 4.55):
             self.box("Cabinet pull", 10.532, yy - .010, 10.548, yy + .010, floor + .60, .22,
                      self.F.brass, .005)
@@ -713,11 +714,6 @@ class Details:
         for xx in (9.28, 9.85, 10.42):
             self.box("North cabinet pull", xx - .010, 5.680, xx + .010, 5.698, floor + .58, .22,
                      self.F.brass, .005)
-        # East counter styling (fridge seam & handles live in render_model.py to avoid duplicates).
-        self.box("Counter board", 10.60, 3.28, 11.05, 3.62, floor + .94, .022, self.F.wood, .006)
-        self.cyl("Counter kettle", 10.62, 3.12, floor + .94, floor + 1.17, .095,
-                 self.F.blackmetal, 24)
-        self.bowl(10.94, 2.98, floor + .94, .11)
 
     def bath_dressing(self, room):
         floor = room["floor"]
@@ -778,14 +774,24 @@ class Details:
                        if item["room"] == room["index"] and item["kind"] == "vanity"), None)
         if vanity:
             vx1, vy1, vx2, vy2 = vanity["bounds"]
-            self.cyl("Soap dispenser", (vx1 + vx2) / 2, (vy1 + vy2) / 2 + .16, floor + .86,
-                     floor + 1.01, .030, self.F.ceramic, 16)
-            self.box("Folded hand towel", vx1 + .02, vy2 - .16, vx2 - .03, vy2 - .05,
-                     floor + .86, .045, self.F.towel, .01)
-            if vanity.get('open_shelf'):
-                for z, material in ((.243,self.F.towel),(.277,self.F.boucle)):
-                    self.box('Folded towel on vanity shelf', vx1+.045,vy1+.14,vx2-.085,vy1+.36,
-                             floor+z,.033,material,.008)
+            if vanity.get("rotation") in (90, 270):
+                self.cyl("Soap dispenser", vx1 + .22, (vy1 + vy2) / 2, floor + .86,
+                         floor + 1.01, .030, self.F.ceramic, 16)
+                self.box("Folded hand towel", vx2 - .24, vy1 + .08, vx2 - .06, vy2 - .08,
+                         floor + .86, .045, self.F.towel, .01)
+                if vanity.get('open_shelf'):
+                    for z, material in ((.243, self.F.towel), (.277, self.F.boucle)):
+                        self.box('Folded towel on vanity shelf', vx1 + .16, vy1 + .08, vx1 + .46, vy2 - .08,
+                                 floor + z, .033, material, .008)
+            else:
+                self.cyl("Soap dispenser", (vx1 + vx2) / 2, (vy1 + vy2) / 2 + .16, floor + .86,
+                         floor + 1.01, .030, self.F.ceramic, 16)
+                self.box("Folded hand towel", vx1 + .02, vy2 - .16, vx2 - .03, vy2 - .05,
+                         floor + .86, .045, self.F.towel, .01)
+                if vanity.get('open_shelf'):
+                    for z, material in ((.243, self.F.towel), (.277, self.F.boucle)):
+                        self.box('Folded towel on vanity shelf', vx1 + .045, vy1 + .14, vx2 - .085, vy1 + .36,
+                                 floor + z, .033, material, .008)
         wc = next((item for item in self.furniture[room["group"]]
                    if item["room"] == room["index"] and item["kind"] == "wc"), None)
         if wc:

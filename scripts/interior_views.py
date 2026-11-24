@@ -9,7 +9,7 @@ INTERIOR_VIEWS = [
     dict(id='07',room='rear2-0',name='二层主卧',eye=(3.78,20.42,5.02),target=(1.10,17.30,4.55),lens=22),
     dict(id='08',room='rear2-5',name='二层次卧',eye=(8.30,18.75,5.25),target=(10.00,20.25,4.80),lens=20,note='1.8米床向北移200毫米，南侧约830毫米，北区配独立衣柜和书桌'),
     dict(id='09',room='rear2-3',name='二层家庭厅',eye=(6.70,17.40,5.25),target=(5.75,21.50,4.95),lens=20),
-    dict(id='10',room='rear1-7',name='老人卫浴',eye=(12.05,21.98,1.72),target=(13.92,23.38,1.24),lens=15),
+    dict(id='10',room='rear1-7',name='老人卫浴',eye=(11.80,22.65,1.66),target=(13.45,22.80,1.18),lens=15),
     dict(id='11',room='rear1-8',name='避雨门厅',eye=(11.90,15.00,1.62),target=(13.60,15.60,1.00),lens=15),
     dict(id='12',room='rear1-6',name='老人衣帽休闲区',eye=(10.50,21.55,1.90),target=(9.70,23.25,1.30),lens=18),
     dict(id='13',room='rear2-6',name='次卧书桌收纳区',eye=(10.80,21.55,5.20),target=(9.45,23.25,4.90),lens=18),
